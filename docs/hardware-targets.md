@@ -1,6 +1,6 @@
 # Hardware targets
 
-The interface and [the device protocol](protocol.md) are the same over every transport. Each transport needs a binding, and only SCSI has one. None of these devices is built. SCSI is the first target, because every Mac from the Plus to the end of the 68000 line has it.
+The interface and [the device protocol](protocol.md) are the same over every transport. Each transport needs a binding, and only SCSI has one in this repository. None of this hardware is built. [The hardware matrix](hardware-matrix.md) compares existing products and programs. SCSI is the first target, because every Mac from the Plus to the end of the 68000 line has it.
 
 | Target | Transport | Approximate speed | Macs |
 |--------|-----------|-------------------|------|
@@ -8,7 +8,7 @@ The interface and [the device protocol](protocol.md) are the same over every tra
 | LC PDS card | Registers on the processor bus | 2 to 4 MB a second, estimated | LC, LC II |
 | FPU socket | Coprocessor instructions | Slower than the PDS card | 68020 and 68030 Macs with a 68882 socket |
 | NuBus or 68040 slot card | Shared memory | Not estimated | Macs with those slots |
-| LocalTalk device | ADSP | 20 to 28K a second | All |
+| LocalTalk device | ATP | 20 to 28K a second | All |
 
 ## SCSI
 
@@ -54,10 +54,11 @@ A card here could have a real memory window. Requests would go in ring buffers, 
 
 ## LocalTalk
 
-LocalTalk carries about 230 kilobits a second, so a device there can't speed up bulk data. Data from the network would cross the wire three times. It would show that the interface works over a very different transport, and it could be a service on a modern computer with no new hardware.
+LocalTalk carries about 230 kilobits a second, so a device there can't speed up bulk data. Data from the network would cross the wire three times. It shows that the interface works over a very different transport, and it can be a service on a modern computer with no new hardware.
 
-- The device would be found by NBP and would carry the same requests and replies over ADSP.
-- The host would run kernels in the same ARMv6-M interpreter that the emulated SCSI device uses.
+- The Mac finds the device by NBP and exchanges the same requests and replies with it over ATP.
+- The computer runs kernels in the same ARMv6-M interpreter that the emulated SCSI device uses.
+- A test version works with an emulated Plus. It is not in this repository.
 
 ## Network security
 

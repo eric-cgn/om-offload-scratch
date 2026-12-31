@@ -81,6 +81,7 @@ The content is a mix of human and agent work. Interrogating the repository with 
 | [Built-in functions](docs/built-ins.md) | The registry of optional firmware functions, and proposed compatibility profiles |
 | [Use cases](docs/use-cases.md) | TLS, SSH, images, video and sound |
 | [Hardware targets](docs/hardware-targets.md) | SCSI, processor direct slot, FPU socket, NuBus and LocalTalk |
+| [Hardware matrix](docs/hardware-matrix.md) | Existing devices and programs, their connections, capabilities and uses |
 | [RP2350 firmware](docs/rp2350-firmware.md) | Memory protection and scheduling on a first device |
 | [Measurements](docs/measurements.md) | Simulated performance, method and limits |
 | [Open questions](docs/open-questions.md) | What is undecided or untested |
