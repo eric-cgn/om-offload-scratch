@@ -1,0 +1,35 @@
+[package]
+name = "om-calibrate-firmware"
+version = "0.1.0"
+edition = "2021"
+description = "om-runtime's built-ins built for the RP2350, for tools/calibrate to count"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[dependencies]
+om-runtime = { path = "../../../runtime", default-features = false }
+embedded-alloc = "0.6"
+rand_core = { version = "0.6", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+md-5 = { version = "0.10", default-features = false }
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+
+[features]
+default = ["kex", "kdf", "sig", "aead", "period"]
+# The crypto groups, so a build can hold one group and its size can be read on its own
+kex = []
+kdf = []
+sig = []
+aead = []
+period = ["om-runtime/period"]
+
+[[bin]]
+name = "om-calibrate-crypto-firmware"
+path = "src/bin/crypto.rs"
+
+[profile.release]
+codegen-units = 1
+panic = "abort"
+debug = false

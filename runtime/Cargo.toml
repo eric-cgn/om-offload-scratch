@@ -1,0 +1,80 @@
+[package]
+name = "om-runtime"
+version = "0.5.0"
+edition = "2021"
+description = "The device side of the Offload Manager: contexts, streams, kernels and built-ins"
+license = "MIT"
+publish = false
+
+[dependencies]
+sha2 = { version = "0.10", default-features = false, features = ["compress", "oid"] }
+
+x25519-dalek = { version = "2", default-features = false, features = ["static_secrets", "zeroize"] }
+ml-kem = { version = "0.2", default-features = false, features = ["zeroize"] }
+hmac = { version = "0.12", default-features = false }
+hkdf = { version = "0.12", default-features = false }
+p256 = { version = "0.13", default-features = false, features = ["ecdsa", "arithmetic", "ecdh"] }
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+rand_core = { version = "0.6", default-features = false }
+zeroize = { version = "1", default-features = false, features = ["alloc"] }
+md-5 = { version = "0.10", default-features = false, optional = true }
+sha1 = { version = "0.10", default-features = false, features = ["oid", "compress"], optional = true }
+rc4 = { version = "0.1", default-features = false, optional = true }
+rsa = { version = "0.9", default-features = false, features = ["sha2"] }
+
+[dev-dependencies]
+rand = "0.8"
+serde_json = "1"
+hex = "0.4"
+ml-kem = { version = "0.2", default-features = false, features = ["deterministic", "zeroize"] }
+sha2 = { version = "0.10", default-features = false }
+rsa = { version = "0.9", default-features = false, features = ["std", "sha1", "sha2"] }
+sha1 = { version = "0.10", default-features = false }
+md-5 = { version = "0.10", default-features = false }
+
+[features]
+# Broken algorithms from about 1999, for benchmarks and old machines. They protect nothing.
+period = ["dep:md-5", "dep:sha1", "dep:rc4", "rsa/sha1"]
+# A stand-in executor whose kernels are written in Rust
+stand-in = []
+
+[[test]]
+name = "runtime"
+required-features = ["stand-in"]
+
+[[test]]
+name = "copies"
+required-features = ["stand-in"]
+
+[[test]]
+name = "thumb_kernels"
+
+[[test]]
+name = "thumb_cpu"
+
+[[test]]
+name = "memory"
+
+[[test]]
+name = "timing"
+
+[[test]]
+name = "crypto_vectors"
+
+[[test]]
+name = "crypto_period_vectors"
+required-features = ["period"]
+
+[[test]]
+name = "tls_handshake"
+required-features = ["period"]
+
+[[test]]
+name = "tls_device"
+required-features = ["period"]
+
+[[test]]
+name = "secrets"
+
+[[test]]
+name = "builtins_header"

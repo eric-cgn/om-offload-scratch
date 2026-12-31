@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.13)
+project(OmTest C)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m68000 -Os -Wall")
+include_directories(${CMAKE_BINARY_DIR} ../OmLib ../Common)
+add_application(OmTest OmTest.c OmLib.c OmScsi.c CREATOR "OmTs")

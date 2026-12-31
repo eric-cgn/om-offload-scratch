@@ -1,0 +1,54 @@
+section,name,group,source,checked,runs,ticks,microseconds_per_run
+op,"sha256 64 bytes",modern,"Sha256.c from OmBench",ok,241,207,14280
+op,"sha256 1K",modern,"Sha256.c from OmBench",ok,35,243,115431
+op,"sha256 16K",modern,"Sha256.c from OmBench",ok,3,313,1734646
+op,"hmac-sha256 64 bytes",modern,"BearSSL hmac, Sha256.c",ok,121,276,37923
+op,"hkdf-sha256 extract",modern,"BearSSL hkdf, Sha256.c",ok,81,227,46593
+op,"hkdf-sha256 expand 32",modern,"BearSSL hkdf, Sha256.c",ok,61,231,62960
+op,"chacha20-poly1305 1K (ctmul32)",modern,"BearSSL chacha20_ct, poly1305_ctmul32",ok,25,250,166260
+op,"chacha20-poly1305 16K (ctmul32)",modern,"BearSSL chacha20_ct, poly1305_ctmul32",ok,1,152,2527152
+op,"chacha20-poly1305 1K (i15)",modern,"BearSSL chacha20_ct, poly1305_i15",ok,8,252,523719
+op,"chacha20-poly1305 16K (i15)",modern,"BearSSL chacha20_ct, poly1305_i15",ok,1,481,7997106
+op,"x25519 key generation (m15)",modern,"BearSSL ec_c25519_m15",ok,1,880,14630880
+op,"x25519 shared secret (m15)",modern,"BearSSL ec_c25519_m15",ok,1,885,14714010
+op,"x25519 key generation (i15)",modern,"BearSSL ec_c25519_i15",ok,1,2415,40151790
+op,"x25519 shared secret (i15)",modern,"BearSSL ec_c25519_i15",ok,1,2424,40301424
+op,"ecdsa p256 verify (m15)",modern,"BearSSL ec_p256_m15, ecdsa_i15_vrfy_asn1",ok,1,3500,58191000
+op,"ecdsa p256 verify (i15)",modern,"BearSSL ec_prime_i15, ecdsa_i15_vrfy_asn1",ok,1,8974,149201724
+op,"ml-kem-768 key generation",modern,"mlkem-native v2.1.0, portable C",ok,1,151,2510526
+op,"ml-kem-768 decapsulation",modern,"mlkem-native v2.1.0, portable C",ok,1,212,3524712
+op,"md5 1K",period,"BearSSL md5",ok,121,225,30916
+op,"md5 16K",period,"BearSSL md5",ok,9,249,459986
+op,"sha1 1K",period,"BearSSL sha1",ok,81,252,51725
+op,"sha1 16K",period,"BearSSL sha1",ok,6,281,778651
+op,"hmac-md5 64 bytes",period,"BearSSL hmac",ok,241,177,12210
+op,"tls 1.0 prf 12 bytes",period,"BearSSL prf_md5sha1",ok,81,201,41257
+op,"tls 1.0 prf 64 bytes",period,"BearSSL prf_md5sha1",ok,35,265,125882
+op,"rc4 key setup",period,"Mbed TLS 2.28 arc4",ok,723,282,6484
+op,"rc4 1K",period,"Mbed TLS 2.28 arc4",ok,81,186,38178
+op,"rc4 16K",period,"Mbed TLS 2.28 arc4",ok,8,245,509171
+op,"rsa-1024 verify (sha-1)",period,"BearSSL rsa_i15_pkcs1_vrfy",ok,1,457,7598082
+op,"rsa-1024 key exchange",period,"BearSSL rsa_i15_public",ok,1,457,7598082
+section,handshake,operation,count,bytes,microseconds,note
+term,tls13,"x25519 key generation (m15)",1,0,14630880,"the X25519 half of the key share"
+term,tls13,"x25519 shared secret (m15)",1,0,14714010,"the X25519 half of the shared secret"
+term,tls13,"ml-kem-768 key generation",1,0,2510526,"the ML-KEM half of the key share"
+term,tls13,"ml-kem-768 decapsulation",1,0,3524712,"the ML-KEM half of the shared secret"
+term,tls13,"ecdsa p256 verify (m15)",2,0,116382000,"the certificate signature and CertificateVerify"
+term,tls13,"sha256 1K",0,3415,384957,"the transcript, the signed content and the certificate body"
+term,tls13,"sha256 64 bytes",6,0,85680,"six hash results"
+term,tls13,"hkdf-sha256 extract",3,0,139779,"early, handshake and master secrets"
+term,tls13,"hkdf-sha256 expand 32",16,0,1007360,"derived secrets, traffic secrets, keys and IVs"
+term,tls13,"hmac-sha256 64 bytes",2,0,75846,"the two Finished messages"
+term,tls13,"chacha20-poly1305 1K (ctmul32)",0,723,117388,"six records opened and two sealed"
+total,tls13,,,,153573138,"the crypto of one full handshake"
+term,tls10,"rsa-1024 verify (sha-1)",1,0,7598082,"the certificate signature"
+term,tls10,"rsa-1024 key exchange",1,0,7598082,"the premaster secret"
+term,tls10,"md5 1K",0,713,21526,"the transcript"
+term,tls10,"sha1 1K",0,992,50108,"the transcript and the certificate body"
+term,tls10,"tls 1.0 prf 64 bytes",2,0,251764,"the master secret and the key block"
+term,tls10,"tls 1.0 prf 12 bytes",2,0,82514,"the two Finished values"
+term,tls10,"hmac-md5 64 bytes",4,0,48840,"the record MACs"
+term,tls10,"rc4 key setup",2,0,12968,"the two keys"
+term,tls10,"rc4 1K",0,192,7158,"the records"
+total,tls10,,,,15671042,"the crypto of one full handshake"

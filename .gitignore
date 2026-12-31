@@ -1,0 +1,9 @@
+target/
+tests/vectors/
+runtime/tests/pki/
+mac/build/
+mac/*.dsk
+mac/OmTls/build/
+mac/HttpsDemo/build/
+mac/H263Codec/build/
+mac/MoviePlay/build/

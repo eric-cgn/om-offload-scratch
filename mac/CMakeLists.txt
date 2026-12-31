@@ -1,0 +1,13 @@
+# The library and the demo application. tools/cc.sh builds the code resources.
+cmake_minimum_required(VERSION 3.13)
+project(OmMac C)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -m68000 -Os -Wall -Wno-pointer-sign -Wno-array-bounds")
+include_directories(OmLib Common)
+add_library(OmLib STATIC OmLib/OmLib.c)
+add_application(SHA256Demo Demo/Demo.c Common/Text.c Demo/Demo.r CREATOR "OMsh")
+target_link_libraries(SHA256Demo OmLib)
+add_application(OmBench OmBench/Bench.c OmBench/Sha256.c Common/Text.c OmBench/Bench.r CREATOR "OMbn")
+target_link_libraries(OmBench OmLib)
+set_source_files_properties(OmBench/Sha256.c PROPERTIES COMPILE_FLAGS "-O3 -DSHA_ASM_ROTATE=1")
+add_application(CopyTest CopyTest/CopyTest.c CREATOR "OMct")
+target_link_libraries(CopyTest OmLib)

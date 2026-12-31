@@ -1,0 +1,2026 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index bfbd2828..f23bf92e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -114,6 +114,16 @@ version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+ 
++[[package]]
++name = "aead"
++version = "0.5.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
++dependencies = [
++ "crypto-common",
++ "generic-array",
++]
++
+ [[package]]
+ name = "ahash"
+ version = "0.8.12"
+@@ -542,6 +552,18 @@ version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+ 
++[[package]]
++name = "base16ct"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
++
++[[package]]
++name = "base64ct"
++version = "1.8.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
++
+ [[package]]
+ name = "binrw"
+ version = "0.14.2"
+@@ -875,6 +897,30 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "chacha20"
++version = "0.9.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
++dependencies = [
++ "cfg-if",
++ "cipher",
++ "cpufeatures",
++]
++
++[[package]]
++name = "chacha20poly1305"
++version = "0.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35"
++dependencies = [
++ "aead",
++ "chacha20",
++ "cipher",
++ "poly1305",
++ "zeroize",
++]
++
+ [[package]]
+ name = "chrono"
+ version = "0.4.44"
+@@ -888,6 +934,17 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
++[[package]]
++name = "cipher"
++version = "0.4.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
++dependencies = [
++ "crypto-common",
++ "inout",
++ "zeroize",
++]
++
+ [[package]]
+ name = "clap"
+ version = "4.6.1"
+@@ -997,6 +1054,12 @@ dependencies = [
+  "crossbeam-utils",
+ ]
+ 
++[[package]]
++name = "const-oid"
++version = "0.9.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
++
+ [[package]]
+ name = "core-foundation"
+ version = "0.9.4"
+@@ -1203,6 +1266,18 @@ version = "0.2.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
+ 
++[[package]]
++name = "crypto-bigint"
++version = "0.5.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
++dependencies = [
++ "generic-array",
++ "rand_core 0.6.4",
++ "subtle",
++ "zeroize",
++]
++
+ [[package]]
+ name = "crypto-common"
+ version = "0.1.7"
+@@ -1222,6 +1297,32 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "curve25519-dalek"
++version = "4.1.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "00ec63202285a38b173f6a32e4d8accb41002d00329bffad4e59b9f2741dc8e2"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "curve25519-dalek-derive",
++ "fiat-crypto",
++ "rustc_version",
++ "subtle",
++ "zeroize",
++]
++
++[[package]]
++name = "curve25519-dalek-derive"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "dasp_sample"
+ version = "0.11.0"
+@@ -1275,6 +1376,16 @@ dependencies = [
+  "thiserror 2.0.18",
+ ]
+ 
++[[package]]
++name = "der"
++version = "0.7.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
++dependencies = [
++ "const-oid",
++ "zeroize",
++]
++
+ [[package]]
+ name = "deranged"
+ version = "0.5.8"
+@@ -1308,7 +1419,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+ dependencies = [
+  "block-buffer",
++ "const-oid",
+  "crypto-common",
++ "subtle",
+ ]
+ 
+ [[package]]
+@@ -1415,6 +1528,19 @@ version = "1.0.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+ 
++[[package]]
++name = "ecdsa"
++version = "0.16.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ee27f32b5c5292967d2d4a9d7f1e0b0aed2c15daded5a60300e4abb9d8020bca"
++dependencies = [
++ "der",
++ "digest",
++ "elliptic-curve",
++ "rfc6979",
++ "signature",
++]
++
+ [[package]]
+ name = "ecolor"
+ version = "0.33.3"
+@@ -1620,6 +1746,25 @@ version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
+ 
++[[package]]
++name = "elliptic-curve"
++version = "0.13.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b5e6043086bf7973472e0c7dff2142ea0b680d30e18d9cc40f267efbf222bd47"
++dependencies = [
++ "base16ct",
++ "crypto-bigint",
++ "digest",
++ "ff",
++ "generic-array",
++ "group",
++ "hkdf",
++ "rand_core 0.6.4",
++ "sec1",
++ "subtle",
++ "zeroize",
++]
++
+ [[package]]
+ name = "emath"
+ version = "0.33.3"
+@@ -1845,6 +1990,22 @@ dependencies = [
+  "simd-adler32",
+ ]
+ 
++[[package]]
++name = "ff"
++version = "0.13.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c0b50bfb653653f9ca9095b427bed08ab8d75a137839d9ad64eb11810d5b6393"
++dependencies = [
++ "rand_core 0.6.4",
++ "subtle",
++]
++
++[[package]]
++name = "fiat-crypto"
++version = "0.2.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
++
+ [[package]]
+ name = "filetime"
+ version = "0.2.27"
+@@ -2080,6 +2241,7 @@ checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+ dependencies = [
+  "typenum",
+  "version_check",
++ "zeroize",
+ ]
+ 
+ [[package]]
+@@ -2335,6 +2497,17 @@ dependencies = [
+  "bitflags 2.11.1",
+ ]
+ 
++[[package]]
++name = "group"
++version = "0.13.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f0f9ef7462f7c099f518d754361858f86d8a07af53ba9af0fe635bbccb151a63"
++dependencies = [
++ "ff",
++ "rand_core 0.6.4",
++ "subtle",
++]
++
+ [[package]]
+ name = "hadris-common"
+ version = "0.1.2"
+@@ -2485,6 +2658,33 @@ dependencies = [
+  "thiserror 2.0.18",
+ ]
+ 
++[[package]]
++name = "hkdf"
++version = "0.12.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
++dependencies = [
++ "hmac",
++]
++
++[[package]]
++name = "hmac"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
++dependencies = [
++ "digest",
++]
++
++[[package]]
++name = "hybrid-array"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f2d35805454dc9f8662a98d6d61886ffe26bd465f5960e0e55345c70d5c0d2a9"
++dependencies = [
++ "typenum",
++]
++
+ [[package]]
+ name = "iana-time-zone"
+ version = "0.1.65"
+@@ -2664,6 +2864,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "inout"
++version = "0.1.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01"
++dependencies = [
++ "generic-array",
++]
++
+ [[package]]
+ name = "inventory"
+ version = "0.3.24"
+@@ -2847,6 +3056,25 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
++[[package]]
++name = "keccak"
++version = "0.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cb26cec98cce3a3d96cbb7bced3c4b16e3d13f27ec56dbd62cbc8f39cfb9d653"
++dependencies = [
++ "cpufeatures",
++]
++
++[[package]]
++name = "kem"
++version = "0.3.0-pre.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2b8645470337db67b01a7f966decf7d0bafedbae74147d33e641c67a91df239f"
++dependencies = [
++ "rand_core 0.6.4",
++ "zeroize",
++]
++
+ [[package]]
+ name = "khronos-egl"
+ version = "6.0.0"
+@@ -2869,6 +3097,9 @@ name = "lazy_static"
+ version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
++dependencies = [
++ "spin",
++]
+ 
+ [[package]]
+ name = "leb128fmt"
+@@ -3033,6 +3264,16 @@ version = "0.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0ca88d725a0a943b096803bd34e73a4437208b6077654cc4ecb2947a5f91618d"
+ 
++[[package]]
++name = "md-5"
++version = "0.10.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf"
++dependencies = [
++ "cfg-if",
++ "digest",
++]
++
+ [[package]]
+ name = "memchr"
+ version = "2.8.0"
+@@ -3100,6 +3341,19 @@ dependencies = [
+  "simd-adler32",
+ ]
+ 
++[[package]]
++name = "ml-kem"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8de49b3df74c35498c0232031bb7e85f9389f913e2796169c8ab47a53993a18f"
++dependencies = [
++ "hybrid-array",
++ "kem",
++ "rand_core 0.6.4",
++ "sha3",
++ "zeroize",
++]
++
+ [[package]]
+ name = "moxcms"
+ version = "0.8.1"
+@@ -3253,6 +3507,22 @@ dependencies = [
+  "num-traits",
+ ]
+ 
++[[package]]
++name = "num-bigint-dig"
++version = "0.8.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e661dda6640fad38e827a6d4a310ff4763082116fe217f279885c97f511bb0b7"
++dependencies = [
++ "lazy_static",
++ "libm 0.2.16",
++ "num-integer",
++ "num-iter",
++ "num-traits",
++ "rand 0.8.6",
++ "smallvec",
++ "zeroize",
++]
++
+ [[package]]
+ name = "num-complex"
+ version = "0.4.6"
+@@ -3782,6 +4052,25 @@ dependencies = [
+  "objc2-foundation 0.2.2",
+ ]
+ 
++[[package]]
++name = "om-runtime"
++version = "0.5.0"
++dependencies = [
++ "chacha20poly1305",
++ "hkdf",
++ "hmac",
++ "md-5",
++ "ml-kem",
++ "p256",
++ "rand_core 0.6.4",
++ "rc4",
++ "rsa",
++ "sha1",
++ "sha2",
++ "x25519-dalek",
++ "zeroize",
++]
++
+ [[package]]
+ name = "once_cell"
+ version = "1.21.4"
+@@ -3794,6 +4083,12 @@ version = "1.70.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+ 
++[[package]]
++name = "opaque-debug"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
++
+ [[package]]
+ name = "openssl-probe"
+ version = "0.2.1"
+@@ -3856,6 +4151,18 @@ version = "4.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d211803b9b6b570f68772237e415a029d5a50c65d382910b879fb19d3271f94d"
+ 
++[[package]]
++name = "p256"
++version = "0.13.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c9863ad85fa8f4460f9c48cb909d38a0d689dba1f6f6988a5e3e0d31071bcd4b"
++dependencies = [
++ "ecdsa",
++ "elliptic-curve",
++ "primeorder",
++ "sha2",
++]
++
+ [[package]]
+ name = "parking"
+ version = "2.2.1"
+@@ -3984,6 +4291,27 @@ dependencies = [
+  "futures-io",
+ ]
+ 
++[[package]]
++name = "pkcs1"
++version = "0.7.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c8ffb9f10fa047879315e6625af03c164b16962a5368d724ed16323b68ace47f"
++dependencies = [
++ "der",
++ "pkcs8",
++ "spki",
++]
++
++[[package]]
++name = "pkcs8"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f950b2377845cebe5cf8b5165cb3cc1a5e0fa5cfa3e1f7f55707d8fd82e0a7b7"
++dependencies = [
++ "der",
++ "spki",
++]
++
+ [[package]]
+ name = "pkg-config"
+ version = "0.3.33"
+@@ -4133,6 +4461,17 @@ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
+ 
++[[package]]
++name = "poly1305"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8159bd90725d2df49889a078b54f4f79e87f1f8a8444194cdca81d38f5393abf"
++dependencies = [
++ "cpufeatures",
++ "opaque-debug",
++ "universal-hash",
++]
++
+ [[package]]
+ name = "portable-atomic"
+ version = "1.13.1"
+@@ -4242,6 +4581,15 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "primeorder"
++version = "0.13.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "353e1ca18966c16d9deb1c69278edbc5f194139612772bd9537af60ac231e1e6"
++dependencies = [
++ "elliptic-curve",
++]
++
+ [[package]]
+ name = "proc-bitfield"
+ version = "0.5.2"
+@@ -4432,6 +4780,15 @@ version = "0.6.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
+ 
++[[package]]
++name = "rc4"
++version = "0.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0f1256e23efe6097f27aa82d6ca6889361c001586ae0f6917cbad072f05eb275"
++dependencies = [
++ "cipher",
++]
++
+ [[package]]
+ name = "redox_syscall"
+ version = "0.4.1"
+@@ -4524,6 +4881,16 @@ dependencies = [
+  "thiserror 1.0.69",
+ ]
+ 
++[[package]]
++name = "rfc6979"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f8dd2a808d456c4a54e300a23e9f5a67e122c3024119acbfd73e3bf664491cb2"
++dependencies = [
++ "hmac",
++ "subtle",
++]
++
+ [[package]]
+ name = "rfd"
+ version = "0.17.2"
+@@ -4565,6 +4932,28 @@ dependencies = [
+  "windows-sys 0.52.0",
+ ]
+ 
++[[package]]
++name = "rsa"
++version = "0.9.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
++dependencies = [
++ "const-oid",
++ "digest",
++ "num-bigint-dig",
++ "num-integer",
++ "num-traits",
++ "pkcs1",
++ "pkcs8",
++ "rand_core 0.6.4",
++ "sha1",
++ "sha2",
++ "signature",
++ "spki",
++ "subtle",
++ "zeroize",
++]
++
+ [[package]]
+ name = "rustc-hash"
+ version = "1.1.0"
+@@ -4745,6 +5134,19 @@ dependencies = [
+  "version-compare",
+ ]
+ 
++[[package]]
++name = "sec1"
++version = "0.7.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d3e97a565f76233a6003f9f5c54be1d9c5bdfa3eccfb189469f11ec4901c47dc"
++dependencies = [
++ "base16ct",
++ "der",
++ "generic-array",
++ "subtle",
++ "zeroize",
++]
++
+ [[package]]
+ name = "security-framework"
+ version = "3.7.0"
+@@ -4846,6 +5248,17 @@ dependencies = [
+  "serde_core",
+ ]
+ 
++[[package]]
++name = "sha1"
++version = "0.10.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
++dependencies = [
++ "cfg-if",
++ "cpufeatures",
++ "digest",
++]
++
+ [[package]]
+ name = "sha1_smol"
+ version = "1.0.1"
+@@ -4863,6 +5276,16 @@ dependencies = [
+  "digest",
+ ]
+ 
++[[package]]
++name = "sha3"
++version = "0.10.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
++dependencies = [
++ "digest",
++ "keccak",
++]
++
+ [[package]]
+ name = "shlex"
+ version = "1.3.0"
+@@ -4879,6 +5302,16 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "signature"
++version = "2.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
++dependencies = [
++ "digest",
++ "rand_core 0.6.4",
++]
++
+ [[package]]
+ name = "simd-adler32"
+ version = "0.3.9"
+@@ -5056,6 +5489,7 @@ dependencies = [
+  "num",
+  "num-derive 0.4.2",
+  "num-traits",
++ "om-runtime",
+  "pnet",
+  "postcard",
+  "proc-bitfield",
+@@ -5190,6 +5624,16 @@ dependencies = [
+  "bitflags 2.11.1",
+ ]
+ 
++[[package]]
++name = "spki"
++version = "0.7.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d"
++dependencies = [
++ "base64ct",
++ "der",
++]
++
+ [[package]]
+ name = "stable_deref_trait"
+ version = "1.2.1"
+@@ -5762,6 +6206,16 @@ version = "0.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+ 
++[[package]]
++name = "universal-hash"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea"
++dependencies = [
++ "crypto-common",
++ "subtle",
++]
++
+ [[package]]
+ name = "untrusted"
+ version = "0.9.0"
+@@ -7045,6 +7499,17 @@ version = "0.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ea6fc2961e4ef194dcbfe56bb845534d0dc8098940c7e5c012a258bfec6701bd"
+ 
++[[package]]
++name = "x25519-dalek"
++version = "2.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c7e468321c81fb07fa7f4c636c3972b9100f0346e5b6a9f2bd0603a52f7ed277"
++dependencies = [
++ "curve25519-dalek",
++ "rand_core 0.6.4",
++ "zeroize",
++]
++
+ [[package]]
+ name = "xattr"
+ version = "1.6.1"
+@@ -7252,6 +7717,20 @@ name = "zeroize"
+ version = "1.8.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0"
++dependencies = [
++ "zeroize_derive",
++]
++
++[[package]]
++name = "zeroize_derive"
++version = "1.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
+ 
+ [[package]]
+ name = "zerotrie"
+diff --git a/core/Cargo.toml b/core/Cargo.toml
+index d60bb49c..e4c09e42 100644
+--- a/core/Cargo.toml
++++ b/core/Cargo.toml
+@@ -26,6 +26,8 @@ ethernet_nat_mactcp_helpers = ["ethernet_nat", "snow_nat/mactcp_helpers"]
+ ethernet_tap = ["ethernet", "dep:tun", "nix/poll", "dep:pnet"]
+ # Enables Apple LaserWriter IISC SCSI printer emulation
+ printer = ["dep:image"]
++# Enables the Offload SCSI coprocessor, a SCSI processor device for the Offload Manager
++offload = ["dep:om-runtime"]
+ # Enables memory mapped files for SCSI devices and RTC PRAM
+ # Without this feature, disks will be read-only.
+ mmap = ["dep:fs2", "dep:memmap2"]
+@@ -68,6 +70,8 @@ serde_json = "1.0.117"
+ snow_floppy = { version = "1.6.0", path = "../floppy" }
+ snow_nat = { version = "1.6.0", path = "../nat", optional = true }
+ snow_appletalk = { version = "0.1.0", path = "../appletalk", optional = true }
++# The device side of the Offload Manager, from the om repo next to this one
++om-runtime = { version = "0.5.0", path = "../../om-offload/runtime", optional = true, features = ["period"] }
+ strum = { version = "0.26.3", features = ["derive"] }
+ symphonia = { version = "0.5.5", default-features = false, features = ["pcm", "wav"] }
+ thiserror = "1.0.61"
+diff --git a/core/src/devices/config.rs b/core/src/devices/config.rs
+index f59280fb..4c673560 100644
+--- a/core/src/devices/config.rs
++++ b/core/src/devices/config.rs
+@@ -61,7 +61,7 @@ impl DeviceConfig {
+             FunctionConfig::Floppy => None,
+             FunctionConfig::HardDisk(disk) => disk.media.as_mut(),
+             FunctionConfig::Cdrom(cdrom) => cdrom.folder.as_mut(),
+-            FunctionConfig::Ethernet(_) => None,
++            FunctionConfig::Ethernet(_) | FunctionConfig::Offload(_) => None,
+             FunctionConfig::Printer(printer) => printer.output_dir.as_mut(),
+             FunctionConfig::Display(_) | FunctionConfig::AppleIIeCard(_) => None,
+         };
+diff --git a/core/src/devices/function.rs b/core/src/devices/function.rs
+index 752d9b9f..c451d135 100644
+--- a/core/src/devices/function.rs
++++ b/core/src/devices/function.rs
+@@ -135,6 +135,12 @@ pub trait PrinterFunction {
+     fn set_default_dir(&mut self, dir: &Path);
+ }
+ 
++/// A coprocessor that runs the requests of the Offload Manager
++pub trait OffloadFunction {
++    /// The live state of the coprocessor. Called at each status update.
++    fn status(&self) -> OffloadStatus;
++}
++
+ /// A video display: a video card, or the built-in video of a machine. It owns its renderer.
+ pub trait DisplayFunction {
+     /// The live state of the display. Called at each status update.
+@@ -164,6 +170,7 @@ pub enum FunctionInfo {
+     Cdrom,
+     Ethernet(EthernetInfo),
+     Printer,
++    Offload,
+     Display(DisplayInfo),
+     AppleIIeCard,
+ }
+@@ -181,6 +188,7 @@ impl FunctionInfo {
+                 link: EthernetLinkType::Down,
+             }),
+             Self::Printer => FunctionConfig::Printer(PrinterConfig::default()),
++            Self::Offload => FunctionConfig::Offload(OffloadConfig::default()),
+             Self::Display(_) => FunctionConfig::Display(DisplayConfig::default()),
+             Self::AppleIIeCard => FunctionConfig::AppleIIeCard(IieCardSettings::default()),
+         }
+@@ -203,6 +211,7 @@ impl FunctionInfo {
+                 | (Self::Cdrom, FunctionConfig::Cdrom(_))
+                 | (Self::Ethernet(_), FunctionConfig::Ethernet(_))
+                 | (Self::Printer, FunctionConfig::Printer(_))
++                | (Self::Offload, FunctionConfig::Offload(_))
+                 | (Self::Display(_), FunctionConfig::Display(_))
+                 | (Self::AppleIIeCard, FunctionConfig::AppleIIeCard(_))
+         )
+@@ -217,6 +226,7 @@ pub enum FunctionConfig {
+     Cdrom(CdromConfig),
+     Ethernet(EthernetConfig),
+     Printer(PrinterConfig),
++    Offload(OffloadConfig),
+     Display(DisplayConfig),
+     AppleIIeCard(IieCardSettings),
+ }
+@@ -228,6 +238,7 @@ pub enum FunctionMut<'a> {
+     Cdrom(&'a mut dyn CdromFunction),
+     Ethernet(&'a mut dyn EthernetFunction),
+     Printer(&'a mut dyn PrinterFunction),
++    Offload(&'a mut dyn OffloadFunction),
+     Display(&'a mut dyn DisplayFunction),
+     AppleIIeCard(&'a mut dyn AppleIIeCardFunction),
+ }
+@@ -240,6 +251,7 @@ pub enum FunctionStatus {
+     Cdrom(CdromStatus),
+     Ethernet(EthernetStatus),
+     Printer(PrinterStatus),
++    Offload(OffloadStatus),
+     Display(DisplayStatus),
+     AppleIIeCard,
+ }
+@@ -252,6 +264,7 @@ impl FunctionMut<'_> {
+             Self::Cdrom(cdrom) => FunctionStatus::Cdrom(cdrom.status()),
+             Self::Ethernet(ethernet) => FunctionStatus::Ethernet(ethernet.status()),
+             Self::Printer(printer) => FunctionStatus::Printer(printer.status()),
++            Self::Offload(offload) => FunctionStatus::Offload(offload.status()),
+             Self::Display(display) => FunctionStatus::Display(display.status()),
+             Self::AppleIIeCard(_) => FunctionStatus::AppleIIeCard,
+         }
+@@ -459,6 +472,58 @@ pub struct PrinterStatus {
+     pub output_dir: PathBuf,
+ }
+ 
++/// How the emulated RP2350 runs SHA-256
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
++pub enum OffloadSha {
++    /// In software on its Cortex-M33
++    #[default]
++    Software,
++    /// On its SHA-256 accelerator
++    Hardware,
++}
++
++/// How an offload coprocessor models the time its work takes
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(default)]
++pub struct OffloadConfig {
++    /// The clock rate of the emulated RP2350, in Hz
++    pub clock_hz: u32,
++    /// How it runs SHA-256
++    pub sha: OffloadSha,
++    /// An estimate of what the firmware's handling of one SCSI command takes, in microseconds
++    pub command_overhead_us: u32,
++    /// The largest block, in bytes, that the device takes or gives without a pause, which
++    /// INQUIRY reports. 0 means the device is polled only.
++    pub block_size: u16,
++    /// The most bytes the device takes in one SEND. A device takes at least one full launch.
++    pub max_send: u32,
++    /// The most bytes the device gives in one RECEIVE
++    pub max_receive: u32,
++}
++
++impl Default for OffloadConfig {
++    fn default() -> Self {
++        Self {
++            clock_hz: 150_000_000,
++            sha: OffloadSha::Software,
++            command_overhead_us: 30,
++            block_size: 0,
++            max_send: 4128,
++            max_receive: 4112,
++        }
++    }
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct OffloadStatus {
++    /// The requests it has taken since the machine started
++    pub requests: u64,
++    /// The message bytes waiting for the Mac to read them
++    pub queued_bytes: usize,
++    /// How it models time, for people to read
++    pub model: String,
++}
++
+ /// What a device model with the Display function supports
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub struct DisplayInfo {
+diff --git a/core/src/devices/mod.rs b/core/src/devices/mod.rs
+index aaa10a07..1c8a6392 100644
+--- a/core/src/devices/mod.rs
++++ b/core/src/devices/mod.rs
+@@ -324,6 +324,8 @@ pub enum DeviceModel {
+     DaynaPortEsi30,
+     UniDisk35,
+     Apple525Drive,
++    #[cfg(feature = "offload")]
++    OffloadScsiDevice,
+ }
+ 
+ impl DeviceModel {
+@@ -337,6 +339,8 @@ impl DeviceModel {
+             Self::BuiltInSonic => &ethernet::built_in::INFO,
+             #[cfg(feature = "printer")]
+             Self::LaserWriterIISC => &scsi::printer::INFO,
++            #[cfg(feature = "offload")]
++            Self::OffloadScsiDevice => &scsi::offload::INFO,
+             Self::Hd20 => &swim::dcd::INFO,
+             Self::Mac400KDrive => &swim::drive::INFO_400K,
+             Self::Mac800KDrive => &swim::drive::INFO_800K,
+diff --git a/core/src/emulator/devices.rs b/core/src/emulator/devices.rs
+index ce88ed08..eaff5917 100644
+--- a/core/src/emulator/devices.rs
++++ b/core/src/emulator/devices.rs
+@@ -72,6 +72,10 @@ fn status_properties(status: &FunctionStatus) -> DebuggableProperties {
+                 printer.output_dir.display().to_string()
+             )]
+         }
++        FunctionStatus::Offload(offload) => vec![
++            dbgprop_udec!("Requests", offload.requests),
++            dbgprop_udec!("Queued bytes", offload.queued_bytes),
++        ],
+         FunctionStatus::Display(display) => {
+             vec![dbgprop_bool!("Connected", display.connected)]
+         }
+diff --git a/core/src/mac/scsi/controller.rs b/core/src/mac/scsi/controller.rs
+index 3c383f17..c70a7d18 100644
+--- a/core/src/mac/scsi/controller.rs
++++ b/core/src/mac/scsi/controller.rs
+@@ -302,6 +302,9 @@ impl ScsiController {
+             self.reg_bsr.set_irq(true);
+         }
+         self.bus.sel_id = id;
++        if let Some(t) = self.bus.targets[id].as_mut() {
++            t.command_selected();
++        }
+         // No message out phase is modelled, so there is no IDENTIFY: the
+         // logical unit comes from the CDB
+         self.bus.sel_lun = None;
+@@ -547,6 +550,9 @@ impl ScsiController {
+                 }
+             }
+             ScsiBusPhase::Status => {
++                if let Some(t) = self.bus.targets[self.bus.sel_id].as_mut() {
++                    t.status_sent();
++                }
+                 self.set_phase(ScsiBusPhase::MessageIn);
+             }
+             ScsiBusPhase::MessageIn => {
+diff --git a/core/src/mac/scsi/mod.rs b/core/src/mac/scsi/mod.rs
+index 71d0a2a5..06b5fe06 100644
+--- a/core/src/mac/scsi/mod.rs
++++ b/core/src/mac/scsi/mod.rs
+@@ -8,6 +8,8 @@ pub mod disk_image;
+ pub mod esp;
+ #[cfg(feature = "ethernet")]
+ pub mod ethernet;
++#[cfg(feature = "offload")]
++pub mod offload;
+ #[cfg(feature = "printer")]
+ pub mod printer;
+ pub mod target;
+@@ -61,11 +63,11 @@ const fn scsi_cmd_len(cmdnum: u8) -> Option<usize> {
+         | 0x05
+         // Non-standard (LaserWriter setup command)
+         | 0x06
+-        // READ(6)
++        // READ(6), RECEIVE (Processor)
+         | 0x08
+         // Non-standard (stats for Ethernet)
+         | 0x09
+-        // WRITE(6) (Storage), PRINT (Printer)
++        // WRITE(6) (Storage), PRINT (Printer), SEND (Processor)
+         | 0x0A
+         // Non-standard (multicast mutation for Ethernet)
+         | 0x0D
+diff --git a/core/src/mac/scsi/offload.rs b/core/src/mac/scsi/offload.rs
+new file mode 100644
+index 00000000..6f833146
+--- /dev/null
++++ b/core/src/mac/scsi/offload.rs
+@@ -0,0 +1,834 @@
++//! Offload SCSI coprocessor
++//!
++//! The device is a SCSI-2 processor device (peripheral type 03h) that runs requests for the
++//! Offload Manager. The Mac sends one or more requests with each SEND (0Ah) and reads the
++//! replies and read data with RECEIVE (08h). docs/protocol.md and
++//! docs/scsi-binding.md in the om-offload repo describe the protocol.
++//!
++//! This file has only the SCSI side of the device. The om-runtime crate from the
++//! om-offload repo
++//! takes each request, runs its kernels and queues the messages. The crate has no transport
++//! of its own, so device firmware can use it too. The device runs ARMv6-M kernels in the
++//! crate's Thumb interpreter.
++//!
++//! The device is a simulated RP2350, and it models the time its work takes in Snow's emulated
++//! time. The Mac finds a kernel's answer only once an RP2350 at the configured clock rate
++//! would have finished the work, however fast the host is.
++
++use anyhow::Result;
++use om_runtime::wire::{MIN_RECEIVE, MIN_SEND, REQUEST_HEADER_LEN};
++use om_runtime::SendError;
++use om_runtime::thumb::ThumbExecutor;
++use om_runtime::builtins::Profile;
++use om_runtime::crypto::builtins::set_random_source;
++use om_runtime::{Config, Registry, Runtime, Timing, RUNTIME_VERSION};
++use serde::{Deserialize, Serialize};
++
++use crate::debuggable::Debuggable;
++use crate::devices::{
++    BusKind, DeviceConfig, DeviceModel, DeviceOps, FunctionConfig, FunctionInfo, FunctionMut,
++    MadeDevice, ModelInfo, OffloadConfig, OffloadFunction, OffloadSha, OffloadStatus,
++};
++use crate::emulator::EmuContext;
++use crate::tickable::Ticks;
++use crate::mac::scsi::target::{ScsiTarget, ScsiTargetCommon, ScsiTargetEvent};
++use crate::mac::scsi::{
++    ASC_INVALID_FIELD_IN_CDB, ASC_PARAMETER_LIST_LENGTH_ERROR, CC_KEY_ILLEGAL_REQUEST,
++    STATUS_CHECK_CONDITION, STATUS_GOOD, ScsiCmdResult,
++};
++
++/// The name that the device info call reports
++pub const DEVICE_NAME: &str = "Simulated RP2350 SCSI";
++/// INQUIRY's 16-byte product field, which the full name doesn't fit
++const INQUIRY_PRODUCT: &[u8; 16] = b"Sim RP2350 SCSI ";
++/// The sense key and the additional sense code that say the device had no room for a step
++const CC_KEY_VENDOR_SPECIFIC: u8 = 0x09;
++const ASC_NO_ROOM: u16 = 0x8000;
++
++/// The memory the device reports
++pub const MEMORY_TOTAL: u32 = 256 * 1024;
++
++/// The most kernel instructions the device runs in one turn. Kernels get a turn with each SCSI
++/// command and each emulated millisecond, so a kernel that never waits can't hold up the Mac.
++const INSTRUCTIONS_PER_TURN: u32 = 200_000;
++
++/// Milliseconds since the first device started
++fn ticks() -> u32 {
++    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
++    START.get_or_init(std::time::Instant::now).elapsed().as_millis() as u32
++}
++
++fn log_kernel(line: &str) {
++    log::info!("Offload kernel: {}", line);
++}
++
++/// Gives the built-ins that need random bytes the host's generator
++fn host_random(out: &mut [u8]) {
++    rand::fill(out);
++}
++
++fn new_runtime(config: &OffloadConfig) -> Runtime<ThumbExecutor> {
++    set_random_source(host_random);
++    let clock_hz = config.clock_hz.max(1_000_000);
++    let timing = Timing {
++        clock_hz,
++        request_cycles: (u64::from(config.command_overhead_us) * u64::from(clock_hz) / 1_000_000)
++            as u32,
++        ..Timing::default()
++    };
++    let runtime_config = Config {
++        name: DEVICE_NAME.into(),
++        memory_total: MEMORY_TOTAL,
++        max_send: config.max_send,
++        max_receive: config.max_receive,
++        log: Some(log_kernel),
++        timing: Some(timing),
++        ..Config::default()
++    };
++    let mut builtins = Registry::standard();
++    builtins.set_profile(match config.sha {
++        OffloadSha::Software => Profile::Software,
++        OffloadSha::Hardware => Profile::HardwareSha,
++    });
++    Runtime::new(runtime_config, builtins, ThumbExecutor::new(ticks))
++}
++
++fn default_runtime() -> Runtime<ThumbExecutor> {
++    new_runtime(&OffloadConfig::default())
++}
++
++/// The Offload SCSI coprocessor
++#[derive(Serialize, Deserialize)]
++pub(super) struct ScsiTargetOffload {
++    common: ScsiTargetCommon,
++
++    /// How the device models time
++    config: OffloadConfig,
++
++    /// The runtime holds the device's contexts, kernels and queued messages. A save state
++    /// doesn't keep them, so a restored machine finds the device with nothing open.
++    #[serde(skip, default = "default_runtime")]
++    runtime: Runtime<ThumbExecutor>,
++
++    /// Snow's emulated time, as bus ticks since the device started and the bus's rate
++    #[serde(skip)]
++    bus_ticks: u64,
++    #[serde(skip)]
++    bus_hz: u64,
++    /// The bus tick at which the Mac selected the device for the command that is running
++    #[serde(skip)]
++    selected_at: u64,
++    /// The bus tick at which kernels last had a turn without a command
++    ran_at: u64,
++}
++
++impl Default for ScsiTargetOffload {
++    fn default() -> Self {
++        Self::new(OffloadConfig::default())
++    }
++}
++
++impl ScsiTargetOffload {
++    fn new(config: OffloadConfig) -> Self {
++        Self {
++            common: ScsiTargetCommon::default(),
++            runtime: new_runtime(&config),
++            config,
++            bus_ticks: 0,
++            bus_hz: 0,
++            selected_at: 0,
++            ran_at: 0,
++        }
++    }
++
++    /// Snow's emulated time since the device started, in cycles of the RP2350's clock
++    fn now_cycles(&self) -> u64 {
++        self.cycles_of(self.bus_ticks)
++    }
++
++    /// Bus ticks as cycles of the RP2350's clock
++    fn cycles_of(&self, ticks: u64) -> u64 {
++        if self.bus_hz == 0 {
++            return 0;
++        }
++        (u128::from(ticks) * u128::from(self.config.clock_hz) / u128::from(self.bus_hz)) as u64
++    }
++
++    /// How the device models time, for people to read
++    fn model(&self) -> String {
++        format!(
++            "RP2350 at {} MHz, {} SHA-256, an estimated {} \u{b5}s a command",
++            self.config.clock_hz / 1_000_000,
++            match self.config.sha {
++                OffloadSha::Software => "software",
++                OffloadSha::Hardware => "hardware",
++            },
++            self.config.command_overhead_us
++        )
++    }
++
++    /// Ends the command with CHECK CONDITION, ILLEGAL REQUEST and the additional sense `asc`
++    fn illegal_request(&mut self, asc: u16) -> Result<ScsiCmdResult> {
++        self.common.set_cc(CC_KEY_ILLEGAL_REQUEST, asc);
++        Ok(ScsiCmdResult::Status(STATUS_CHECK_CONDITION))
++    }
++
++    /// The data of a RECEIVE of at most `alloc_len` bytes: the count, then the whole
++    /// messages that fit
++    fn receive(&mut self, alloc_len: usize) -> Vec<u8> {
++        let mut result = vec![0; 4];
++        while let Some(msg) = self.runtime.peek_message()
++            && result.len() + msg.encoded_len() <= alloc_len
++        {
++            self.runtime.pop_message().unwrap().encode_into(&mut result);
++        }
++        let count = (result.len() - 4) as u32;
++        result[0..4].copy_from_slice(&count.to_be_bytes());
++        result
++    }
++}
++
++pub const INFO: ModelInfo = ModelInfo {
++    create: Some(create),
++    ..ModelInfo::base(
++        DeviceModel::OffloadScsiDevice,
++        "Simulated RP2350 SCSI",
++        BusKind::Scsi,
++        FunctionInfo::Offload,
++    )
++};
++
++fn create(config: &DeviceConfig) -> Result<MadeDevice> {
++    let FunctionConfig::Offload(offload) = &config.function else {
++        anyhow::bail!("An offload coprocessor needs an offload coprocessor's config");
++    };
++    Ok(MadeDevice::Scsi(Box::new(ScsiTargetOffload::new(offload.clone()))))
++}
++
++impl DeviceOps for ScsiTargetOffload {
++    fn info(&self) -> &'static ModelInfo {
++        &INFO
++    }
++
++    fn config(&self) -> FunctionConfig {
++        FunctionConfig::Offload(self.config.clone())
++    }
++
++    fn name(&self) -> Option<String> {
++        Some(INFO.name.to_string())
++    }
++
++    fn function(&mut self) -> FunctionMut<'_> {
++        FunctionMut::Offload(self)
++    }
++
++    fn debug_properties(&self) -> crate::debuggable::DebuggableProperties {
++        self.get_debug_properties()
++    }
++}
++
++impl OffloadFunction for ScsiTargetOffload {
++    fn status(&self) -> OffloadStatus {
++        OffloadStatus {
++            requests: self.runtime.requests(),
++            queued_bytes: self.runtime.queued_message_bytes(),
++            model: self.model(),
++        }
++    }
++}
++
++#[typetag::serde]
++impl ScsiTarget for ScsiTargetOffload {
++    fn common(&mut self) -> &mut ScsiTargetCommon {
++        &mut self.common
++    }
++
++    #[cfg(feature = "savestates")]
++    fn after_deserialize(&mut self, _imgfn: &std::path::Path) -> Result<()> {
++        self.runtime = new_runtime(&self.config);
++        Ok(())
++    }
++
++    fn set_blocksize(&mut self, _blocksize: usize) -> bool {
++        false
++    }
++
++    fn take_event(&mut self) -> Option<ScsiTargetEvent> {
++        None
++    }
++
++    fn ticks(&self) -> bool {
++        true
++    }
++
++    /// Follows Snow's emulated time, which the timing model counts in.
++    fn tick(&mut self, ticks: Ticks, ctx: &dyn EmuContext) -> Result<()> {
++        self.bus_ticks += ticks;
++        self.bus_hz = ctx.bus_frequency();
++        // The device works on while the Mac does something else. Kernels get a turn each
++        // millisecond.
++        if (self.bus_ticks - self.ran_at) * 1000 >= self.bus_hz {
++            self.ran_at = self.bus_ticks;
++            self.runtime.set_now(self.now_cycles());
++            self.runtime.run(INSTRUCTIONS_PER_TURN);
++        }
++        Ok(())
++    }
++
++    fn command_selected(&mut self) {
++        self.selected_at = self.bus_ticks;
++    }
++
++    /// A command counts from the moment the device is selected until the Mac has taken its
++    /// status.
++    fn status_sent(&mut self) {
++        let took = self.bus_ticks.saturating_sub(self.selected_at);
++        let cycles = self.cycles_of(took);
++        self.runtime.add_bus_cycles(cycles);
++    }
++
++    fn unit_ready(&mut self) -> Result<ScsiCmdResult> {
++        Ok(ScsiCmdResult::Status(STATUS_GOOD))
++    }
++
++    fn inquiry(&mut self, cmd: &[u8]) -> Result<ScsiCmdResult> {
++        let mut result = vec![0; 44];
++        result[0] = 0x03; // Processor device
++        result[2] = 0x02; // SCSI-2
++        result[3] = 0x02; // SCSI-2 response data format
++        result[4] = (result.len() - 5) as u8;
++        result[8..16].copy_from_slice(b"OM      ");
++        result[16..32].copy_from_slice(INQUIRY_PRODUCT);
++        result[32..36].copy_from_slice(b"0000");
++        // Vendor-specific: the signature and the runtime version
++        result[36..40].copy_from_slice(b"OFLD");
++        result[40..42].copy_from_slice(&RUNTIME_VERSION.to_be_bytes());
++        // The largest block the device takes or gives without a pause, 0 for polled only
++        result[42..44].copy_from_slice(&self.config.block_size.to_be_bytes());
++        result.truncate(cmd[4].into());
++        Ok(ScsiCmdResult::DataIn(result))
++    }
++
++    fn mode_sense(&mut self, _page: u8) -> Option<Vec<u8>> {
++        None
++    }
++
++    fn ms_density(&self) -> u8 {
++        0
++    }
++
++    fn ms_media_type(&self) -> u8 {
++        0
++    }
++
++    fn ms_device_specific(&self) -> u8 {
++        0
++    }
++
++    fn blocksize(&self) -> Option<usize> {
++        None
++    }
++
++    fn blocks(&self) -> Option<usize> {
++        None
++    }
++
++    fn read(&mut self, _block_offset: usize, _block_count: usize) -> Result<ScsiCmdResult> {
++        unreachable!()
++    }
++
++    fn write(&mut self, _block_offset: usize, _data: &[u8]) {
++        unreachable!()
++    }
++
++    fn specific_cmd(&mut self, cmd: &[u8], outdata: Option<&[u8]>) -> Result<ScsiCmdResult> {
++        // SEND and RECEIVE give a 24-bit length in bytes 2 to 4
++        let len = (usize::from(cmd[2]) << 16) | (usize::from(cmd[3]) << 8) | usize::from(cmd[4]);
++        match cmd[0] {
++            0x08 => {
++                // RECEIVE. An allocation length too short for the count is refused. This is
++                // also how the ROM's boot probe, a READ(6) of one block at block 0, ends: its
++                // bytes read as an allocation length of 1.
++                if len < 4 {
++                    return self.illegal_request(ASC_INVALID_FIELD_IN_CDB);
++                }
++                // Kernels get a turn before the Mac reads what they sent. Only what is ready
++                // by now in emulated time goes back.
++                self.runtime.set_now(self.now_cycles());
++                self.runtime.charge_command();
++                self.runtime.run(INSTRUCTIONS_PER_TURN);
++                let most = self.config.max_receive.max(MIN_RECEIVE as u32) as usize;
++                Ok(ScsiCmdResult::DataIn(self.receive(len.min(most))))
++            }
++            0x0A => {
++                // SEND
++                let most = self.config.max_send.max(MIN_SEND as u32) as usize;
++                let Some(data) = outdata else {
++                    if !(REQUEST_HEADER_LEN..=most).contains(&len) {
++                        return self.illegal_request(ASC_INVALID_FIELD_IN_CDB);
++                    }
++                    return Ok(ScsiCmdResult::DataOut(len));
++                };
++                self.runtime.set_now(self.now_cycles());
++                match self.runtime.submit(data) {
++                    Ok(()) => {
++                        self.runtime.run(INSTRUCTIONS_PER_TURN);
++                        Ok(ScsiCmdResult::Status(STATUS_GOOD))
++                    }
++                    Err(SendError::NoRoom { taken }) => {
++                        // The device took the requests before the one it had no room for. The
++                        // sense says how many, so the Mac sends the rest again.
++                        self.runtime.run(INSTRUCTIONS_PER_TURN);
++                        self.common.set_cc(CC_KEY_VENDOR_SPECIFIC, ASC_NO_ROOM);
++                        self.common.set_cc_info(taken);
++                        Ok(ScsiCmdResult::Status(STATUS_CHECK_CONDITION))
++                    }
++                    Err(e) => {
++                        log::warn!("Offload: refused a SEND: {:?}", e);
++                        self.illegal_request(ASC_PARAMETER_LIST_LENGTH_ERROR)
++                    }
++                }
++            }
++            _ => {
++                log::warn!("Offload: unknown command 0x{:02X}", cmd[0]);
++                self.illegal_request(crate::mac::scsi::ASC_INVALID_COMMAND)
++            }
++        }
++    }
++}
++
++impl Debuggable for ScsiTargetOffload {
++    fn get_debug_properties(&self) -> crate::debuggable::DebuggableProperties {
++        use crate::dbgprop_udec;
++        use crate::debuggable::*;
++
++        vec![
++            dbgprop_udec!("Requests", self.runtime.requests()),
++            dbgprop_udec!("Launches", self.runtime.launches()),
++            dbgprop_udec!("Kernel instructions", self.runtime.executor().instructions()),
++            dbgprop_udec!("Queued messages", self.runtime.queued_messages()),
++            dbgprop_udec!("Queued bytes", self.runtime.queued_message_bytes()),
++        ]
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use om_runtime::wire::*;
++
++    /// The call kernel from the
++    /// om-offload repo
++    const CALL_KERNEL: &[u8] = include_bytes!("../../../../../om-offload/kernels/build/call-tv6m.omm");
++
++    fn request(call: u16, context: u32, id: u32, stream: u32, payload: &[u8]) -> Vec<u8> {
++        request_flags(call, 0, context, id, stream, payload)
++    }
++
++    fn request_flags(call: u16, flags: u16, context: u32, id: u32, stream: u32, payload: &[u8]) -> Vec<u8> {
++        let h = Header {
++            call,
++            flags,
++            context,
++            request: id,
++            stream,
++            length: payload.len() as u32,
++        };
++        let mut data = h.encode().to_vec();
++        data.extend_from_slice(payload);
++        data
++    }
++
++    fn send(dev: &mut ScsiTargetOffload, data: &[u8]) -> ScsiCmdResult {
++        let len = data.len();
++        let cmd = [0x0A, 0, (len >> 16) as u8, (len >> 8) as u8, len as u8, 0];
++        match dev.cmd(&cmd, None).unwrap() {
++            ScsiCmdResult::DataOut(n) => {
++                assert_eq!(n, len);
++                dev.cmd(&cmd, Some(data)).unwrap()
++            }
++            other => other,
++        }
++    }
++
++    /// A device whose emulated time counts in microseconds
++    fn device() -> ScsiTargetOffload {
++        device_with(OffloadConfig::default())
++    }
++
++    fn device_with(config: OffloadConfig) -> ScsiTargetOffload {
++        let mut dev = ScsiTargetOffload::new(config);
++        dev.bus_hz = 1_000_000;
++        dev
++    }
++
++    /// Reads messages after a second of emulated time, which is long enough for everything
++    /// these tests ask.
++    fn receive(dev: &mut ScsiTargetOffload, len: usize) -> ScsiCmdResult {
++        dev.bus_ticks += 1_000_000;
++        receive_now(dev, len)
++    }
++
++    fn receive_now(dev: &mut ScsiTargetOffload, len: usize) -> ScsiCmdResult {
++        let cmd = [0x08, 0, (len >> 16) as u8, (len >> 8) as u8, len as u8, 0];
++        dev.cmd(&cmd, None).unwrap()
++    }
++
++    fn data_in(result: ScsiCmdResult) -> Vec<u8> {
++        let ScsiCmdResult::DataIn(data) = result else {
++            panic!("Expected DataIn, got {:?}", result);
++        };
++        data
++    }
++
++    /// Reads every queued message as its kind, status, request number and payload.
++    fn messages(dev: &mut ScsiTargetOffload) -> Vec<(u16, i16, u32, Vec<u8>)> {
++        let data = data_in(receive(dev, 4112));
++        let mut out = Vec::new();
++        let mut at = 4;
++        while at < data.len() {
++            let m = &data[at..];
++            let len = u32::from_be_bytes(m[8..12].try_into().unwrap()) as usize;
++            out.push((
++                u16::from_be_bytes([m[0], m[1]]),
++                i16::from_be_bytes([m[2], m[3]]),
++                u32::from_be_bytes(m[4..8].try_into().unwrap()),
++                m[12..12 + len].to_vec(),
++            ));
++            at += 12 + len;
++        }
++        out
++    }
++
++    /// Sends a request and reads back the one reply it queues
++    fn ask(dev: &mut ScsiTargetOffload, data: &[u8]) -> (i16, Vec<u8>) {
++        assert!(matches!(send(dev, data), ScsiCmdResult::Status(STATUS_GOOD)));
++        let mut all = messages(dev);
++        assert_eq!(all.len(), 1, "{:?}", all);
++        let (kind, status, _, payload) = all.remove(0);
++        assert_eq!(kind, KIND_REPLY);
++        (status, payload)
++    }
++
++    fn u32_of(p: &[u8]) -> u32 {
++        u32::from_be_bytes(p[..4].try_into().unwrap())
++    }
++
++    fn read_sense(dev: &mut ScsiTargetOffload) -> Vec<u8> {
++        data_in(dev.cmd(&[0x03, 0, 0, 0, 18, 0], None).unwrap())
++    }
++
++    #[test]
++    fn inquiry_has_the_signature_and_the_blind_size() {
++        let mut dev = device_with(OffloadConfig { block_size: 512, ..OffloadConfig::default() });
++        let data = data_in(dev.cmd(&[0x12, 0, 0, 0, 0xFF, 0], None).unwrap());
++        assert_eq!(data.len(), 44);
++        assert_eq!(data[0], 0x03);
++        assert_eq!(data[4], 39);
++        assert_eq!(&data[8..16], b"OM      ");
++        assert_eq!(&data[16..32], b"Sim RP2350 SCSI ");
++        assert_eq!(&data[36..40], b"OFLD");
++        assert_eq!(&data[40..42], &[0, 5]);
++        assert_eq!(&data[42..44], &512u16.to_be_bytes());
++        let data = data_in(dev.cmd(&[0x12, 0, 0, 0, 36, 0], None).unwrap());
++        assert_eq!(data.len(), 36);
++        let data = data_in(device().cmd(&[0x12, 0, 0, 0, 0xFF, 0], None).unwrap());
++        assert_eq!(&data[42..44], &[0, 0]);
++    }
++
++    #[test]
++    fn boot_probe_is_refused() {
++        let mut dev = device();
++        let result = dev.cmd(&[0x08, 0, 0, 0, 1, 0], None).unwrap();
++        assert!(matches!(result, ScsiCmdResult::Status(STATUS_CHECK_CONDITION)));
++        assert_eq!(dev.common.req_sense().0, CC_KEY_ILLEGAL_REQUEST);
++    }
++
++    #[test]
++    fn empty_queue_gives_a_zero_count() {
++        let mut dev = device();
++        assert_eq!(data_in(receive(&mut dev, 512)), vec![0, 0, 0, 0]);
++    }
++
++    #[test]
++    fn device_info_reports_the_workspace_sizes() {
++        let mut dev = device_with(OffloadConfig { max_send: 16384, max_receive: 32768, ..OffloadConfig::default() });
++        let (status, info) = ask(&mut dev, &request(CALL_DEVICE_INFO, 0, 8, 0, &[]));
++        assert_eq!(status, 0);
++        assert_eq!(&info[0..4], &5u32.to_be_bytes());
++        assert_eq!(&info[4..10], b"\0\x01tv6m");
++        assert_eq!(&info[10..14], &MEMORY_TOTAL.to_be_bytes());
++        assert_eq!(&info[18..22], &16384u32.to_be_bytes());
++        assert_eq!(&info[22..26], &32768u32.to_be_bytes());
++        assert_eq!(usize::from(info[26]), DEVICE_NAME.len());
++        let end = 27 + DEVICE_NAME.len();
++        assert_eq!(&info[27..end], DEVICE_NAME.as_bytes());
++        assert_eq!(&info[end..], &150_000_000u32.to_be_bytes());
++        // The default device takes the least the spec allows.
++        let (_, info) = ask(&mut device(), &request(CALL_DEVICE_INFO, 0, 8, 0, &[]));
++        assert_eq!(&info[18..22], &4128u32.to_be_bytes());
++        assert_eq!(&info[22..26], &4112u32.to_be_bytes());
++    }
++
++    /// Opens a context with the call kernel loaded, and gives the context, the stream and the
++    /// call function
++    fn setup(dev: &mut ScsiTargetOffload) -> (u32, u32, u32) {
++        let (st, ctx) = ask(dev, &request(CALL_OPEN_CONTEXT, 0, 1, 0, &[]));
++        assert_eq!(st, 0);
++        let ctx = u32_of(&ctx);
++        let mut piece = (CALL_KERNEL.len() as u32).to_be_bytes().to_vec();
++        piece.extend_from_slice(&0u32.to_be_bytes());
++        piece.extend_from_slice(CALL_KERNEL);
++        let (st, module) = ask(dev, &request(CALL_LOAD_MODULE, ctx, 2, 0, &piece));
++        assert_eq!(st, 0);
++        let mut find = module.clone();
++        find.extend_from_slice(b"\x04call");
++        let (_, call) = ask(dev, &request(CALL_FIND_FUNCTION, ctx, 3, 0, &find));
++        let (_, stream) = ask(dev, &request(CALL_CREATE_STREAM, ctx, 4, 0, &[]));
++        (ctx, u32_of(&stream), u32_of(&call))
++    }
++
++    fn builtin(dev: &mut ScsiTargetOffload, ctx: u32, name: &str) -> u32 {
++        let mut p = 1u32.to_be_bytes().to_vec();
++        p.push(name.len() as u8);
++        p.extend_from_slice(name.as_bytes());
++        let (st, found) = ask(dev, &request(CALL_FIND_BUILTIN, ctx, 50, 0, &p));
++        assert_eq!(st, 0);
++        u32_of(&found)
++    }
++
++    fn step(ctx: u32, stream: u32, id: u32, call: u32, created: u32, builtin: u32, args: &[u8]) -> Vec<u8> {
++        request(CALL_LAUNCH, ctx, id, stream, &launch_payload(call, created, &call_args(builtin, args)))
++    }
++
++    fn copy_in(ctx: u32, stream: u32, id: u32, handle: u32, offset: u32, data: &[u8]) -> Vec<u8> {
++        request(CALL_COPY_IN, ctx, id, stream, &copy_in_payload(handle, offset, data))
++    }
++
++    fn copy_out(ctx: u32, stream: u32, id: u32, handle: u32, offset: u32, length: u32) -> Vec<u8> {
++        request(CALL_COPY_OUT, ctx, id, stream, &copy_out_payload(handle, offset, length))
++    }
++
++    #[test]
++    fn random_bytes_come_from_the_host() {
++        let mut dev = device();
++        let (ctx, s, call) = setup(&mut dev);
++        let alloc = builtin(&mut dev, ctx, "mem.alloc");
++        let random = builtin(&mut dev, ctx, "random.bytes");
++        let mut args = Vec::new();
++        for v in [7u32, 0, 32] {
++            args.extend_from_slice(&v.to_le_bytes());
++        }
++        let pack = [
++            step(ctx, s, 10, call, 7, alloc, &32u32.to_le_bytes()),
++            step(ctx, s, 11, call, 0, random, &args),
++            copy_out(ctx, s, 12, 7, 0, 32),
++            step(ctx, s, 13, call, 0, random, &args),
++            copy_out(ctx, s, 14, 7, 0, 32),
++        ]
++        .concat();
++        assert!(matches!(send(&mut dev, &pack), ScsiCmdResult::Status(STATUS_GOOD)));
++        let all = messages(&mut dev);
++        assert_eq!(all.len(), 2, "{:?}", all);
++        assert_ne!(all[0].3, vec![0u8; 32]);
++        assert_ne!(all[0].3, all[1].3);
++    }
++
++    #[test]
++    fn a_packed_send_runs_its_steps_and_a_copy_out_comes_back() {
++        let mut dev = device();
++        let (ctx, s, call) = setup(&mut dev);
++        let alloc = builtin(&mut dev, ctx, "mem.alloc");
++        let pack = [
++            step(ctx, s, 10, call, 7, alloc, &16u32.to_le_bytes()),
++            copy_in(ctx, s, 11, 7, 0, b"abc"),
++            copy_out(ctx, s, 12, 7, 0, 3),
++        ]
++        .concat();
++        assert!(matches!(send(&mut dev, &pack), ScsiCmdResult::Status(STATUS_GOOD)));
++        // Only the read data comes back, tagged with the read's request number.
++        let all = messages(&mut dev);
++        assert_eq!(all, vec![(KIND_READ_DATA, 0, 12, b"abc".to_vec())]);
++        // The stream is idle and has no error.
++        let (st, q) = ask(&mut dev, &request(CALL_STREAM_QUERY, ctx, 13, s, &[]));
++        assert_eq!((st, q), (0, vec![1, 0, 0, 0, 0, 0, 0]));
++        // Closing the context frees everything.
++        let (st, _) = ask(&mut dev, &request(CALL_CLOSE_CONTEXT, ctx, 14, 0, &[]));
++        assert_eq!(st, 0);
++    }
++
++    #[test]
++    fn a_device_with_no_room_says_how_many_requests_it_took() {
++        let mut dev = device();
++        let (ctx, s, call) = setup(&mut dev);
++        let alloc = builtin(&mut dev, ctx, "mem.alloc");
++        // Take nearly all of the device's memory, then send steps that don't all fit.
++        let free = dev.runtime.memory_free();
++        let big = free - 3000;
++        assert!(matches!(
++            send(&mut dev, &step(ctx, s, 20, call, 1, alloc, &big.to_le_bytes())),
++            ScsiCmdResult::Status(STATUS_GOOD)
++        ));
++        let mut requests = Vec::new();
++        for i in 0..8u32 {
++            requests.push(copy_in(ctx, s, 30 + i, 1, i * 400, &[i as u8; 400]));
++        }
++        let result = send(&mut dev, &requests.concat());
++        assert!(matches!(result, ScsiCmdResult::Status(STATUS_CHECK_CONDITION)));
++        let sense = read_sense(&mut dev);
++        assert_eq!(sense[0], 0xF0);
++        assert_eq!(sense[2] & 0x0F, 9);
++        assert_eq!(&sense[12..14], &[0x80, 0x00]);
++        let taken = u32::from_be_bytes(sense[3..7].try_into().unwrap()) as usize;
++        assert!(taken > 0 && taken < 8, "{}", taken);
++        // Sending the rest again takes them, and every copy lands once.
++        let mut rest = &requests[taken..];
++        while !rest.is_empty() {
++            match send(&mut dev, &rest.concat()) {
++                ScsiCmdResult::Status(STATUS_GOOD) => rest = &[],
++                _ => {
++                    let sense = read_sense(&mut dev);
++                    rest = &rest[u32::from_be_bytes(sense[3..7].try_into().unwrap()) as usize..];
++                }
++            }
++        }
++        // Let the device finish its work in emulated time.
++        for _ in 0..50 {
++            receive(&mut dev, 512);
++        }
++        let (st, q) = ask(&mut dev, &request(CALL_STREAM_QUERY, ctx, 90, s, &[]));
++        assert_eq!((st, q), (0, vec![1, 0, 0, 0, 0, 0, 0]));
++    }
++
++    #[test]
++    fn answers_wait_for_emulated_time() {
++        let mut dev = device();
++        assert!(matches!(
++            send(&mut dev, &request(CALL_OPEN_CONTEXT, 0, 1, 0, &[])),
++            ScsiCmdResult::Status(STATUS_GOOD)
++        ));
++        // The firmware takes an estimated 30 microseconds to handle the request, so a RECEIVE
++        // at once finds nothing.
++        assert_eq!(data_in(receive_now(&mut dev, 512)), vec![0, 0, 0, 0]);
++        dev.bus_ticks += 29;
++        assert_eq!(data_in(receive_now(&mut dev, 512)), vec![0, 0, 0, 0]);
++        dev.bus_ticks += 1;
++        let data = data_in(receive_now(&mut dev, 512));
++        assert_eq!(&data[0..4], &16u32.to_be_bytes());
++    }
++
++    #[test]
++    fn receive_returns_only_whole_messages_and_no_more_than_the_limit() {
++        let mut dev = device();
++        send(&mut dev, &request(CALL_OPEN_CONTEXT, 0, 1, 0, &[]));
++        send(&mut dev, &request(CALL_DEVICE_INFO, 0, 2, 0, &[]));
++        // Only the open context reply, 12 bytes and a 4-byte context, fits.
++        let data = data_in(receive(&mut dev, 4 + 16 + 10));
++        assert_eq!(&data[0..4], &16u32.to_be_bytes());
++        assert_eq!(&data[8..12], &1u32.to_be_bytes());
++        let data = data_in(receive(&mut dev, 512));
++        assert_eq!(&data[8..12], &2u32.to_be_bytes());
++        assert_eq!(data_in(receive(&mut dev, 512)), vec![0, 0, 0, 0]);
++        // An allocation length over the device's limit gets no more than the limit.
++        let mut dev = device();
++        let (ctx, s, call) = setup(&mut dev);
++        let alloc = builtin(&mut dev, ctx, "mem.alloc");
++        let pack = [
++            step(ctx, s, 10, call, 1, alloc, &4096u32.to_le_bytes()),
++            copy_out(ctx, s, 11, 1, 0, 4096),
++            copy_out(ctx, s, 12, 1, 0, 4096),
++        ]
++        .concat();
++        send(&mut dev, &pack);
++        let data = data_in(receive(&mut dev, 65536));
++        assert_eq!(data.len(), 4 + 12 + 4096);
++        let data = data_in(receive(&mut dev, 65536));
++        assert_eq!(data.len(), 4 + 12 + 4096);
++    }
++
++    #[test]
++    fn a_copy_out_comes_in_messages_that_each_fit_one_receive() {
++        let mut dev = device_with(OffloadConfig {
++            block_size: 512,
++            max_send: 16384,
++            max_receive: 16384,
++            ..OffloadConfig::default()
++        });
++        let (ctx, s, call) = setup(&mut dev);
++        let alloc = builtin(&mut dev, ctx, "mem.alloc");
++        let data: Vec<u8> = (0..100_000usize).map(|i| (i * 31 + 7) as u8).collect();
++        // A copy in carries what a SEND holds after its header, so the driver sends it in pieces.
++        let mut pack = vec![step(ctx, s, 10, call, 1, alloc, &100_000u32.to_le_bytes())];
++        for (i, piece) in data.chunks(16000).enumerate() {
++            pack.push(copy_in(ctx, s, 11 + i as u32, 1, (i * 16000) as u32, piece));
++        }
++        pack.push(copy_out(ctx, s, 40, 1, 0, 100_000));
++        // Each request is a SEND of its own, because a SEND holds at most 16384 bytes.
++        for request in &pack {
++            let mut tries = 0;
++            while !matches!(send(&mut dev, request), ScsiCmdResult::Status(STATUS_GOOD)) {
++                // The device had no room, so it needs the Mac to read what it has queued.
++                read_sense(&mut dev);
++                receive(&mut dev, 16384);
++                tries += 1;
++                assert!(tries < 100, "the device never took the request");
++            }
++        }
++        let mut got = Vec::new();
++        let mut receives = 0;
++        while got.len() < data.len() {
++            let all = data_in(receive(&mut dev, 16384));
++            assert!(all.len() <= 16384);
++            let mut at = 4;
++            while at < all.len() {
++                let m = &all[at..];
++                let len = u32::from_be_bytes(m[8..12].try_into().unwrap()) as usize;
++                assert_eq!(u16::from_be_bytes([m[0], m[1]]), KIND_READ_DATA);
++                assert_eq!(u32::from_be_bytes(m[4..8].try_into().unwrap()), 40);
++                got.extend_from_slice(&m[12..12 + len]);
++                at += 12 + len;
++            }
++            receives += 1;
++            assert!(receives < 100, "the copy out never finished");
++        }
++        assert!(got == data);
++        let (st, q) = ask(&mut dev, &request(CALL_STREAM_QUERY, ctx, 90, s, &[]));
++        assert_eq!((st, q), (0, vec![1, 0, 0, 0, 0, 0, 0]));
++    }
++
++    #[test]
++    fn unknown_call_replies_bad_call() {
++        let mut dev = device();
++        let (status, _) = ask(&mut dev, &request(99, 0, 1, 0, &[]));
++        assert_eq!(status, om_runtime::status::BAD_CALL);
++    }
++
++    #[test]
++    fn a_send_over_the_limit_or_with_bad_framing_is_refused() {
++        let mut dev = device();
++        // Too short for a header
++        let result = send(&mut dev, &[0; 8]);
++        assert!(matches!(result, ScsiCmdResult::Status(STATUS_CHECK_CONDITION)));
++        assert_eq!(dev.common.req_sense().0, CC_KEY_ILLEGAL_REQUEST);
++        // Over the largest SEND
++        let result = send(&mut dev, &vec![0; 4129]);
++        assert!(matches!(result, ScsiCmdResult::Status(STATUS_CHECK_CONDITION)));
++        // A length that doesn't match the payload
++        let mut data = request(CALL_DEVICE_INFO, 0, 1, 0, &[1, 2, 3]);
++        data.push(4);
++        let result = send(&mut dev, &data);
++        assert!(matches!(result, ScsiCmdResult::Status(STATUS_CHECK_CONDITION)));
++        assert_eq!(data_in(receive(&mut dev, 512)), vec![0, 0, 0, 0]);
++    }
++
++    #[test]
++    fn the_bus_time_of_a_command_runs_from_selection_to_status() {
++        let mut dev = device();
++        dev.command_selected();
++        dev.bus_ticks += 250;
++        dev.status_sent();
++        let p = dev.runtime.statistics(None);
++        // 250 microseconds at 150 MHz
++        assert_eq!(u64::from_be_bytes(p[p.len() - 8..].try_into().unwrap()), 37_500);
++    }
++}
+diff --git a/core/src/mac/scsi/target.rs b/core/src/mac/scsi/target.rs
+index 22318fdf..8abd6cd7 100644
+--- a/core/src/mac/scsi/target.rs
++++ b/core/src/mac/scsi/target.rs
+@@ -38,6 +38,10 @@ pub struct ScsiTargetCommon {
+ 
+     /// Check condition ASC and ASCQ
+     cc_asc: u16,
++
++    /// The information field of the sense data, when the target has one
++    #[serde(default)]
++    cc_info: Option<u32>,
+ }
+ 
+ impl ScsiTargetCommon {
+@@ -46,12 +50,22 @@ impl ScsiTargetCommon {
+         self.cc_asc = asc;
+     }
+ 
++    /// Sets the information field of the sense data for the check condition
++    pub fn set_cc_info(&mut self, info: u32) {
++        self.cc_info = Some(info);
++    }
++
+     pub fn req_sense(&mut self) -> (u8, u16) {
+         (
+             std::mem::take(&mut self.cc_code),
+             std::mem::take(&mut self.cc_asc),
+         )
+     }
++
++    /// Takes the information field that goes with the sense data
++    pub fn take_cc_info(&mut self) -> Option<u32> {
++        self.cc_info.take()
++    }
+ }
+ 
+ /// An abstraction of a generic SCSI target
+@@ -149,13 +163,19 @@ pub(crate) trait ScsiTarget: Send + Debuggable + DeviceOps {
+                 let alloc_len = cmd[4];
+ 
+                 let (key, asc) = self.common().req_sense();
++                let info = self.common().take_cc_info();
+                 let mut result = vec![0; 18];
++                if let Some(info) = info {
++                    // The VALID bit and the information field
++                    result[0] |= 0x80;
++                    result[3..7].copy_from_slice(&info.to_be_bytes());
++                }
+                 if key != 0 {
+                     // [SPC-3] 4.5.4: Current errors
+                     // Response codes 70h and 72h (current error) indicate that the sense data returned is the result of an error or
+                     // exception condition on the task that returned the CHECK CONDITION status or a protocol specific failure
+                     // condition.
+-                    result[0] = 0x70; // Current error
++                    result[0] |= 0x70; // Current error
+                 }
+                 result[2] = key & 0x0F;
+                 result[12..14].copy_from_slice(&asc.to_be_bytes());
+@@ -586,4 +606,10 @@ pub(crate) trait ScsiTarget: Send + Debuggable + DeviceOps {
+     fn tick(&mut self, _ticks: Ticks, _ctx: &dyn EmuContext) -> Result<()> {
+         Ok(())
+     }
++
++    /// Called when the initiator has selected the target for a command
++    fn command_selected(&mut self) {}
++
++    /// Called when the initiator has taken the command's status byte
++    fn status_sent(&mut self) {}
+ }
+diff --git a/frontend_egui/Cargo.toml b/frontend_egui/Cargo.toml
+index 956d26a6..8f4477de 100644
+--- a/frontend_egui/Cargo.toml
++++ b/frontend_egui/Cargo.toml
+@@ -9,7 +9,7 @@ name = "snowemu"
+ path = "src/main.rs"
+ 
+ [features]
+-default = ["ethernet", "ethernet_nat", "ethernet_nat_https_stripping", "ethernet_nat_mactcp_helpers", "ethernet_tap", "printer", "afp_server"]
++default = ["ethernet", "ethernet_nat", "ethernet_nat_https_stripping", "ethernet_nat_mactcp_helpers", "ethernet_tap", "printer", "offload", "afp_server"]
+ afp_server = ["snow_core/afp_server"]
+ ethernet = ["snow_core/ethernet"]
+ ethernet_nat = ["ethernet", "snow_core/ethernet_nat"]
+@@ -18,6 +18,7 @@ ethernet_nat_mactcp_helpers = ["ethernet_nat", "snow_core/ethernet_nat_mactcp_he
+ ethernet_raw = ["ethernet", "snow_core/ethernet_raw", "dep:pnet"]
+ ethernet_tap = ["ethernet", "snow_core/ethernet_tap", "dep:pnet"]
+ printer = ["snow_core/printer"]
++offload = ["snow_core/offload"]
+ audio_sdl2 = ["dep:sdl2"]
+ sdl2-bundled = ["sdl2/bundled"]
+ sdl2-pkgconfig = ["sdl2/use-pkgconfig"]
+diff --git a/frontend_egui/src/app.rs b/frontend_egui/src/app.rs
+index cdee85a0..987ec8e2 100644
+--- a/frontend_egui/src/app.rs
++++ b/frontend_egui/src/app.rs
+@@ -2120,7 +2120,29 @@ impl SnowGui {
+                         },
+                     );
+                 }
++                #[cfg(feature = "offload")]
++                FunctionStatus::Offload(offload) => {
++                    ui.menu_button(
++                        format!(
++                            "{} SCSI #{}: {}",
++                            egui_material_icons::icons::ICON_MEMORY,
++                            id,
++                            slot.name(),
++                        ),
++                        |ui| {
++                            ui.set_min_width(Self::SUBMENU_WIDTH);
++                            ui.label(&offload.model);
++                            ui.label(format!("Requests taken: {}", offload.requests));
++                            ui.separator();
++                            if ui.button("Detach").clicked() {
++                                self.emu.scsi_detach_target(id);
++                            }
++                        },
++                    );
++                }
+                 // The functions of the devices this build doesn't have
++                #[cfg(not(feature = "offload"))]
++                FunctionStatus::Offload(_) => (),
+                 #[cfg(not(feature = "ethernet"))]
+                 FunctionStatus::Ethernet(_) => (),
+                 #[cfg(not(feature = "printer"))]
+@@ -2205,6 +2227,10 @@ impl SnowGui {
+                             self.emu.scsi_attach_printer(id);
+                         }
+                     }
++                    #[cfg(feature = "offload")]
++                    if ui.button("Attach Simulated RP2350 SCSI").clicked() {
++                        self.emu.scsi_attach_offload(id);
++                    }
+                 },
+             );
+         }
+diff --git a/frontend_egui/src/emulator.rs b/frontend_egui/src/emulator.rs
+index 861a1360..da06dcb5 100644
+--- a/frontend_egui/src/emulator.rs
++++ b/frontend_egui/src/emulator.rs
+@@ -17,6 +17,8 @@ use snow_core::cpu_m68k::cpu::{HistoryEntry, SystrapHistoryEntry};
+ use snow_core::cpu_m68k::disassembler::{Disassembler, DisassemblyEntry};
+ use snow_core::cpu_m68k::regs::{Register, RegisterFile};
+ use snow_core::debuggable::DebuggableProperties;
++#[cfg(feature = "offload")]
++use snow_core::devices::OffloadConfig;
+ #[cfg(feature = "printer")]
+ use snow_core::devices::PrinterConfig;
+ use snow_core::devices::{
+@@ -68,7 +70,7 @@ pub struct ScsiSlot {
+ 
+ impl ScsiSlot {
+     /// The name its device gives for the menus, if it gives one
+-    #[cfg(any(feature = "ethernet", feature = "printer"))]
++    #[cfg(any(feature = "ethernet", feature = "printer", feature = "offload"))]
+     pub fn name(&self) -> &str {
+         self.device
+             .as_ref()
+@@ -1650,6 +1652,15 @@ impl EmulatorState {
+         );
+     }
+ 
++    #[cfg(feature = "offload")]
++    pub fn scsi_attach_offload(&self, id: usize) {
++        self.scsi_add_device(
++            id,
++            FunctionInfo::Offload,
++            FunctionConfig::Offload(OffloadConfig::default()),
++        );
++    }
++
+     /// Gives the NAT gateway another network
+     pub fn set_nat_config(&self, config: NatConfig) {
+         let Some(ref sender) = self.cmdsender else {

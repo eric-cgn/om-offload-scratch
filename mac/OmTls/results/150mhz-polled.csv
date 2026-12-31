@@ -1,0 +1,20 @@
+item,repeats,total ticks (1/60 s),microseconds each,scsi commands each
+setup open and close a context,3435,,582,
+setup create and destroy a stream,165,,12121,
+setup open a context and find the 14 functions of the TLS 1.3 handshake and close it,22,,91667,
+tls13 part 1 random bytes and key share,5,20,66667,
+tls13 part 2 key exchange and key schedule,5,35,116667,
+tls13 part 3 verify the server and answer,5,80,266667,
+tls13 part 4 response,5,10,33333,
+tls13 whole handshake,5,145,483333,92
+tls13 device compute,5,0,271065,
+tls13 bus,5,0,194504,
+tls13 other,5,0,17764,
+tls10 part 1 random bytes,13,16,20513,
+tls10 part 2 certificate and keys and Finished,13,57,73077,
+tls10 part 3 check Finished and seal request,13,25,32051,
+tls10 part 4 response,13,22,28205,
+tls10 whole handshake,13,120,153846,24
+tls10 device compute,13,0,25244,
+tls10 bus,13,0,60533,
+tls10 other,13,0,68069,

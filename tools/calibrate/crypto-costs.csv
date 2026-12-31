@@ -1,0 +1,32 @@
+operation,cycles,ms_at_150mhz,instructions,stack_bytes,heap_peak_bytes
+"random.bytes 32 bytes",604,0.004,390,84,0
+"random.bytes 1024 bytes",17840,0.119,11674,84,0
+"kex.x25519mlkem768.keygen",3988044,26.587,2943736,28104,0
+"kex.x25519mlkem768.finish",4344767,28.965,3219163,32996,64
+"hash.sha256 (100 bytes, one block of work)",3130,0.021,2603,308,0
+"hash.sha256.copy",2885,0.019,2431,372,0
+"hkdf.sha256.zero",767,0.005,449,172,32
+"hkdf.sha256.extract (64-byte key)",22515,0.150,18687,1196,32
+"hkdf.sha256.expand (54-byte info, 32 bytes)",14186,0.095,11495,1460,32
+"hmac.sha256 (32 bytes)",12758,0.085,10630,1052,0
+"hmac.sha256 (1024 bytes)",53698,0.358,47012,1052,0
+"sig.ecdsa.p256.verify",15452760,103.018,11185406,4680,0
+"aead.chacha20poly1305.seal 64 bytes",6705,0.045,5019,1100,0
+"aead.chacha20poly1305.open 64 bytes",7130,0.048,5267,1076,0
+"aead.chacha20poly1305.seal 1024 bytes",52770,0.352,40899,1100,0
+"aead.chacha20poly1305.open 1024 bytes",53195,0.355,41147,1076,0
+"aead.chacha20poly1305.seal 4000 bytes",196138,1.308,152615,1100,0
+"aead.chacha20poly1305.open 4000 bytes",196563,1.310,152863,1076,0
+"hash.md5 64 bytes",2016,0.013,1632,444,0
+"hash.sha1 64 bytes",3574,0.024,2888,480,0
+"hash.md5 1024 bytes",12141,0.081,10947,444,0
+"hash.sha1 1024 bytes",25069,0.167,21368,480,0
+"hmac.md5 (1024 bytes)",15639,0.104,13748,876,0
+"hmac.md5 (43 bytes)",4829,0.032,3813,876,0
+"prf.tls10 (48-byte secret, 64 bytes out)",143213,0.955,110946,1200,188
+"prf.tls10 (48-byte secret, 12 bytes out)",46904,0.313,36005,1200,84
+"cipher.rc4.init",6397,0.043,4413,628,0
+"cipher.rc4.apply 64 bytes",1630,0.011,1196,64,0
+"cipher.rc4.apply 1024 bytes",23650,0.158,17816,64,0
+"kex.rsa.wrap (1024-bit key)",1530553,10.204,1103979,2340,6192
+"sig.rsa.sha1.verify (1024-bit key)",1533755,10.225,1104961,1956,6031

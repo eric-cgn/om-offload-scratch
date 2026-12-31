@@ -1,0 +1,204 @@
+  0.033     start: fetch https://google.com/
+  0.350     MacTCP: open the driver and the resolver
+  8.166     MacTCP: open took 7983 ms. OpenDriver .IPP took 7000 ms, finding the resolver file 766 ms and opening the resolver 50 ms
+  8.183 OMGetPreferredDevice: Simulated RP2350 SCSI, SCSI ID 3, clock 150 MHz
+  8.183 OMOpenContext: a context for this program's device memory
+  8.233 OMCreateStream: one ordered queue for all the steps
+  8.350 OMGetBuiltin x16: random, kex, sha256, hkdf, hmac, ecdsa, rsa, chacha20poly1305, mem.copy
+  8.350     MacTCP: look up google.com with the resolver
+  9.016     MacTCP: the resolver found 142.251.108.102
+  9.033     MacTCP: TCPActiveOpen to port 443
+  9.266     MacTCP: connected
+  9.316     start: the program asks the device for the secrets of the key exchange
+  9.316 OMMemAlloc 64 -> rnd: 32 bytes for the ClientHello random and 32 for the session ID
+  9.333 OMMemAlloc 1216 -> share: our X25519MLKEM768 key share
+  9.333 OMMemAlloc 308 -> labm: the HKDF labels, with room for transcript hashes
+  9.350 OMMemAlloc 1500 -> chm: the ClientHello, for the transcript
+  9.350 OMMemAlloc 1400 -> shm: the ServerHello, for the transcript and the key exchange
+  9.350 OMMemAlloc 16640 -> rec: one record from the server, opened in place
+  9.366 OMMemAlloc 20480 -> flight: the server's handshake messages in the clear
+  9.366 OMMemAlloc 512 -> hsh: hashes of the transcript and of the certificates
+  9.383 OMMemAlloc 130 -> cvcm: the text that the CertificateVerify signature covers
+  9.383 OMMemAlloc 526 -> anch: the trusted root's RSA key
+  9.400 OMMemAlloc 32 -> aadm: record headers, which the cipher also checks
+  9.400 OMMemAlloc 1024 -> outm: what we send: Finished, the request, close_notify
+  9.400 OMMemAlloc 8 -> flag: one byte for each signature check that passed
+  9.416 OMMemAlloc 8 -> ones: a source of 1 bytes for the flags
+  9.416 OMCopyToDevice labm+0, 308 bytes: the HKDF labels
+  9.433 OMCopyToDevice cvcm+0, 130 bytes: the CertificateVerify context, with a hole for the transcript hash
+  9.433 OMCopyToDevice anch+0, 526 bytes: the root's key, from the program's resource
+  9.450 OMCopyToDevice flag+0, 8 bytes: clear the flags
+  9.450 OMCopyToDevice ones+0, 8 bytes: the 1 bytes
+  9.450 OMLaunch hash.sha256.init () -> t: the running hash of the handshake messages
+  9.466 OMLaunch random.bytes (rnd+0, 64): the ClientHello random and the session ID
+  9.466 OMLaunch kex.x25519mlkem768.keygen (share+0) -> ks: our key pair for X25519 and ML-KEM-768. The private keys stay on the device
+  9.483 OMCopyFromDevice rnd+0, 64 bytes: the random bytes, which are public
+  9.483 OMCopyFromDevice share+0, 1216 bytes: our key share, which is public
+  9.483 OMEventRecord: the random bytes and the key share are ready
+  9.566 OMEventQuery: the key share is done
+  9.616     built the ClientHello: 1357 bytes, with server name google.com and one key share
+  9.633 OMCopyToDevice chm+0, 1357 bytes: ClientHello
+  9.650 OMLaunch hash.sha256.update (t, chm+0, 1357): add the ClientHello to the transcript
+  9.650     MacTCP: TCPSend, 1362 bytes
+  9.966     MacTCP: received 1608 bytes
+ 10.000     received a record: handshake, 1210 bytes
+ 10.000     parsed the ServerHello: TLS 1.3, ChaCha20-Poly1305, X25519MLKEM768, key share of 1120 bytes
+ 10.033 OMCopyToDevice shm+0, 1210 bytes: ServerHello
+ 10.033 OMLaunch hash.sha256.update (t, shm+0, 1210): add the ServerHello to the transcript
+ 10.033 OMLaunch kex.x25519mlkem768.finish (ks, shm+84) -> e: the shared secret from X25519 and ML-KEM-768 together
+ 10.050 OMLaunch hkdf.sha256.zero () -> z: 32 zero bytes, the input where a TLS 1.3 secret has no value
+ 10.050 OMLaunch hkdf.sha256.extract (z, z) -> early: the early secret
+ 10.066 OMLaunch hkdf.sha256.expand (early, labm, 32) -> dE: derive the salt for the handshake secret
+ 10.066 OMLaunch hkdf.sha256.extract (dE, e) -> hs: the handshake secret
+ 10.083 OMLaunch hash.sha256.copy (t) -> t1: the transcript through the ServerHello
+ 10.083 OMLaunch hash.sha256.final (t1, labm+71): its hash goes into the client label
+ 10.100 OMLaunch mem.copy (labm+71, labm+125, 32): and into the server label
+ 10.100 OMLaunch hkdf.sha256.expand (hs, labm, 32) -> cHs: the client's handshake traffic secret
+ 10.116 OMLaunch hkdf.sha256.expand (hs, labm, 32) -> sHs: the server's handshake traffic secret
+ 10.116 OMLaunch hkdf.sha256.expand (cHs, labm, 32) -> ck: the client's handshake key
+ 10.133 OMLaunch hkdf.sha256.expand (cHs, labm, 12) -> civ: the client's handshake IV
+ 10.133 OMLaunch hkdf.sha256.expand (sHs, labm, 32) -> sk: the server's handshake key
+ 10.150 OMLaunch hkdf.sha256.expand (sHs, labm, 12) -> siv: the server's handshake IV
+ 10.150 OMLaunch hkdf.sha256.expand (cHs, labm, 32) -> cfk: the key for the client's Finished
+ 10.166 OMLaunch hkdf.sha256.expand (sHs, labm, 32) -> sfk: the key for checking the server's Finished
+ 10.166 OMLaunch hkdf.sha256.expand (hs, labm, 32) -> dH: derive the salt for the master secret
+ 10.183 OMLaunch hkdf.sha256.extract (dH, z) -> master: the master secret
+ 10.183 OMMemFree e
+ 10.183 OMMemFree early
+ 10.200 OMMemFree dE
+ 10.200 OMMemFree dH
+ 10.200 OMMemFree hs
+ 10.200 OMMemFree cHs
+ 10.216 OMMemFree sHs
+ 10.216     received a record: change_cipher_spec, 1 bytes
+ 10.216     MacTCP: the send finished
+ 10.233     MacTCP: received 4000 bytes
+ 10.250     MacTCP: received 639 bytes
+ 10.266     received a record: application data, 5021 bytes
+ 10.266 OMCopyToDevice aadm+0, 5 bytes: the record header, which the cipher also checks
+ 10.316 OMCopyToDevice rec+0, 5021 bytes: a record from the server, still sealed
+ 10.333 OMLaunch aead.chacha20poly1305.open (sk, siv, seq 0, aadm+0, rec+0, 5021 bytes): open the record. A bad tag stops every step behind it
+ 10.333 OMLaunch mem.copy (rec+0, flight+0, 5005): keep the handshake bytes together for the hashes and the checks
+ 10.350 OMCopyFromDevice rec+0, 5005 bytes: the record in the clear, so the program can read the messages
+ 10.366 OMEventRecord: the record is open
+ 10.416 OMEventQuery: the record is done
+ 10.416     record opened: content type handshake, 5004 bytes
+ 10.433     parsed EncryptedExtensions: 6 bytes
+ 10.433 OMLaunch hash.sha256.update (t, flight+0, 6): add EncryptedExtensions to the transcript
+ 10.450     parsed the Certificate message: 3 certificates, 4882 bytes
+ 10.633     checked the chain: names include google.com, valid 2026-11-30 to 2027-02-22, signed by WR2, ends at the trusted root
+ 10.650 OMLaunch hash.sha256.update (t, flight+6, 4882): add the Certificate message to the transcript
+ 10.666 OMLaunch hash.sha256.copy (t) -> tcv: the transcript through the Certificate
+ 10.666 OMLaunch hash.sha256.final (tcv, cvcm+98): its hash goes into the context that the server signed
+ 10.666 OMLaunch hash.sha256.init () -> sc: hash that context
+ 10.683 OMLaunch hash.sha256.update (sc, cvcm+0, 130): 64 spaces, the label and the transcript hash
+ 10.683 OMLaunch hash.sha256.final (sc, hsh+0): the digest the server's signature must match
+ 10.700 OMLaunch hash.sha256.init () -> ts: hash a certificate's signed part
+ 10.700 OMLaunch hash.sha256.update (ts, flight+21, 1902): the part of the certificate that is signed
+ 10.716 OMLaunch hash.sha256.final (ts, hsh+128): its SHA-256 hash
+ 10.716 OMLaunch sig.rsa.sha256.verify (flight+2440 270 bytes, flight+1943 256 bytes, hsh+128): the next certificate in the chain signed this one
+ 10.733 OMLaunch mem.copy (ones+0, flag+1, 1): note that this check passed
+ 10.733 OMLaunch hash.sha256.init () -> ts: hash a certificate's signed part
+ 10.750 OMLaunch hash.sha256.update (ts, flight+2208, 759): the part of the certificate that is signed
+ 10.750 OMLaunch hash.sha256.final (ts, hsh+160): its SHA-256 hash
+ 10.766 OMLaunch sig.rsa.sha256.verify (anch+0 526 bytes, flight+2987 512 bytes, hsh+160): the root signed this certificate
+ 10.766 OMLaunch mem.copy (ones+0, flag+2, 1): note that this check passed
+ 10.783     parsed CertificateVerify: ecdsa_secp256r1_sha256, signature of 72 bytes
+ 10.783 OMLaunch sig.ecdsa.p256.verify (flight+208 65 bytes, flight+4896 72 bytes, hsh+0): the server's key signed the handshake. This proves it holds the certificate's key
+ 10.800 OMLaunch mem.copy (ones+0, flag+0, 1): note that this check passed
+ 10.800 OMLaunch hash.sha256.update (t, flight+4888, 80): add CertificateVerify to the transcript
+ 10.816     parsed Finished: 32 bytes of MAC
+ 10.816 OMLaunch hash.sha256.copy (t) -> tf: the transcript through CertificateVerify
+ 10.833 OMLaunch hash.sha256.final (tf, hsh+32): its hash
+ 10.833 OMLaunch hmac.sha256 (sfk, hsh+32, 32, hsh+64): what the server's Finished should be
+ 10.833 OMCopyFromDevice hsh+64, 32 bytes: the expected Finished, to compare with the server's
+ 10.850 OMLaunch hash.sha256.update (t, flight+4968, 36): add the server's Finished to the transcript
+ 10.866 OMLaunch hash.sha256.copy (t) -> ta: the transcript through the server's Finished
+ 10.866 OMLaunch hash.sha256.final (ta, hsh+96): its hash, for the traffic keys and our Finished
+ 10.866 OMLaunch mem.copy (hsh+96, labm+179, 32): into the client label
+ 10.883 OMLaunch mem.copy (hsh+96, labm+233, 32): into the server label
+ 10.883 OMLaunch hkdf.sha256.expand (master, labm, 32) -> cAp: the client's application traffic secret
+ 10.900 OMLaunch hkdf.sha256.expand (master, labm, 32) -> sAp: the server's application traffic secret
+ 10.916 OMLaunch hkdf.sha256.expand (cAp, labm, 32) -> cak: the client's application key
+ 10.916 OMLaunch hkdf.sha256.expand (cAp, labm, 12) -> caiv: the client's application IV
+ 10.933 OMLaunch hkdf.sha256.expand (sAp, labm, 32) -> sak: the server's application key
+ 10.933 OMLaunch hkdf.sha256.expand (sAp, labm, 12) -> saiv: the server's application IV
+ 10.950 OMMemFree master
+ 10.950 OMMemFree cAp
+ 10.950 OMMemFree sAp
+ 10.950 OMMemFree z
+ 10.966 OMCopyToDevice outm+0, 4 bytes: the Finished header
+ 10.966 OMLaunch hmac.sha256 (cfk, hsh+96, 32, outm+4): our Finished: a MAC of the transcript
+ 10.983 OMCopyToDevice outm+36, 1 bytes: the inner content type, handshake
+ 10.983 OMCopyToDevice aadm+8, 5 bytes: the header of our Finished record
+ 10.983 OMLaunch aead.chacha20poly1305.seal (ck, civ, seq 0, aadm+8, outm+0, 37 bytes): seal our Finished
+ 11.000 OMCopyFromDevice outm+0, 53 bytes: the sealed Finished, ready to send once the checks pass
+ 11.000 OMCopyToDevice outm+256, 56 bytes: the HTTP request and its inner content type
+ 11.016 OMCopyToDevice aadm+16, 5 bytes: the header of the request record
+ 11.016 OMLaunch aead.chacha20poly1305.seal (cak, caiv, seq 0, aadm+16, outm+256, 56 bytes): seal the request
+ 11.033 OMCopyFromDevice outm+256, 72 bytes: the sealed request
+ 11.033 OMCopyToDevice outm+768, 3 bytes: a close_notify alert and its inner content type
+ 11.050 OMCopyToDevice aadm+24, 5 bytes: the header of the close_notify record
+ 11.050 OMLaunch aead.chacha20poly1305.seal (cak, caiv, seq 1, aadm+24, outm+768, 3 bytes): seal close_notify, for the end of the response
+ 11.066 OMCopyFromDevice outm+768, 19 bytes: the sealed close_notify
+ 11.066 OMMemFree sfk
+ 11.066 OMMemFree sk
+ 11.083 OMMemFree siv
+ 11.083 OMMemFree cfk
+ 11.083 OMMemFree ck
+ 11.083 OMMemFree civ
+ 11.100 OMEventRecord: the checks, our Finished and the request are done
+ 11.316 OMEventQuery: the verification is done
+ 11.316     the server's Finished matches, so the server has the same keys. The checks all passed
+ 11.316     sent our change_cipher_spec, Finished and the request: 141 bytes
+ 11.333     MacTCP: TCPSend, 141 bytes
+ 11.600     MacTCP: received 854 bytes
+ 11.600     received a record: application data, 849 bytes
+ 11.616 OMCopyToDevice aadm+0, 5 bytes: the record header, which the cipher also checks
+ 11.616 OMCopyToDevice rec+0, 849 bytes: a record from the server, still sealed
+ 11.633 OMLaunch aead.chacha20poly1305.open (sak, saiv, seq 0, aadm+0, rec+0, 849 bytes): open the record. A bad tag stops every step behind it
+ 11.633 OMCopyFromDevice rec+0, 833 bytes: the record in the clear, so the program can read the messages
+ 11.650 OMEventRecord: the record is open
+ 11.650     MacTCP: the send finished
+ 11.683     MacTCP: the server closed the connection
+ 11.700 OMEventQuery: the record is done
+ 11.700     record opened: content type application data, 832 bytes
+ 11.733     the server closed the connection without close_notify. The response is complete for HTTP/1.0
+ 11.750     the server closed first, so no close_notify is needed
+ 11.750     MacTCP: TCPClose
+ 12.150     the server said Content-Length 220 and 220 bytes of page arrived
+ 12.150 OMMemFree rnd
+ 12.166 OMMemFree share
+ 12.166 OMMemFree labm
+ 12.166 OMMemFree chm
+ 12.166 OMMemFree shm
+ 12.183 OMMemFree rec
+ 12.183 OMMemFree flight
+ 12.183 OMMemFree hsh
+ 12.183 OMMemFree cvcm
+ 12.200 OMMemFree anch
+ 12.200 OMMemFree aadm
+ 12.200 OMMemFree outm
+ 12.216 OMMemFree flag
+ 12.216 OMMemFree ones
+ 12.216 OMMemFree t
+ 12.216 OMMemFree cak
+ 12.233 OMMemFree caiv
+ 12.233 OMMemFree sak
+ 12.233 OMMemFree saiv
+ 12.250 OMStreamWait: the frees and the end of the run
+ 12.283 OMDestroyStream, OMCloseContext: free everything the program had on the device
+ 12.300     finished: the page was received
+
+Summary (times come from the 60 Hz tick, so each is good to about 17 ms)
+  Steps queued: 140. Waits for the device: 5.
+  Bytes copied to the device: 9506. Bytes copied back: 7294.
+  Whole run: 12300 ms.
+  In Om calls: 733 ms.
+  Waiting for the device with nothing else to do: 16 ms.
+  Waiting for the network with nothing else to do: 33 ms.
+  Waiting for both at once: 66 ms.
+  Opening MacTCP, the first time the program uses it: 7983 ms.
+  Drawing the window and the log, done while waiting for the network: 1350 ms.
+  The program's own work, which is the rest: 2119 ms.
+  The device's own computing time, from OMGetStatistics: 243 ms at 150 MHz.

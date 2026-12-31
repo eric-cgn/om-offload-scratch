@@ -1,0 +1,282 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c4894ce..2112960 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -15,6 +15,13 @@ add_custom_command(
+ 
+ add_application(MacShell CREATOR "MShl" app.c console.c resources.r symbolfont.r ${CMAKE_CURRENT_BINARY_DIR}/man.r net.c telnet.c debug.c shell.c macentropy.c sshd.c dns.c dnsmsg.c)
+ 
++# Offload the P-256 key exchange when OM_DIR names a copy of om-offload whose mac/ is built.
++if(OM_DIR)
++  target_sources(MacShell PRIVATE offload.c)
++  include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${OM_DIR}/mac/OmLib)
++  add_compile_definitions(MACSHELL_OFFLOAD)
++endif()
++
+ # MacShell's mbedTLS settings (applied on top of mbedTLS's defaults) and the
+ # Open Transport switch for libssh2. Both libraries are built with 68020 code.
+ add_compile_definitions("MBEDTLS_USER_CONFIG_FILE=\"${CMAKE_CURRENT_SOURCE_DIR}/macshell_mbedtls_config.h\"")
+@@ -71,3 +78,7 @@ add_dependencies(MacShell_bundle_flag MacShell_APPL)
+ 
+ # resources.r includes constants.r: rebuild the resources when it changes
+ set_source_files_properties(resources.r PROPERTIES OBJECT_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/constants.r)
++
++if(OM_DIR)
++  target_link_libraries(MacShell ${OM_DIR}/mac/build/libOmLib.a)
++endif()
+diff --git a/offload.c b/offload.c
+new file mode 100644
+index 0000000..933e643
+--- /dev/null
++++ b/offload.c
+@@ -0,0 +1,115 @@
++/*
++ * offload.c: the P-256 work of an SSH key exchange, done by an Offload device.
++ *
++ * It opens one context the first time it's needed. The Offload Manager closes the context when
++ * the program quits.
++ */
++#include <string.h>
++
++#include "OffloadManager.h"
++#include "OMBuiltins.h"
++#include "offload.h"
++
++#define TIMEOUT (30L * 60)
++#define BAD_SIGNATURE (-19) /* The device's error for a signature that doesn't match */
++
++/* Where each value goes in the device memory that the calls share */
++enum { SHARE = 0, PEER = 72, SECRET = 144, HASH = 176, SIG = 208, BUFFER = 288 };
++
++static short state; /* 0 before the first use, 1 when it's ready, -1 when there's no device */
++static OMStreamRef stream;
++static OMMem buffer;
++static OMFunctionRef keygen, finish, verify;
++
++static int ready(void)
++{
++	short device;
++	OMContextRef ctx;
++
++	if (state) return state > 0;
++	state = -1;
++	if (OMGetPreferredDevice(&device) || OMOpenContext(device, &ctx)) return 0;
++	if (OMGetBuiltin(ctx, "\pkex.p256.keygen", 1, &keygen) ||
++	    OMGetBuiltin(ctx, "\pkex.p256.finish", 1, &finish) ||
++	    OMGetBuiltin(ctx, "\psig.ecdsa.p256.verify", 1, &verify) ||
++	    OMCreateStream(ctx, &stream) ||
++	    OMMemAlloc(stream, BUFFER, &buffer) || OMStreamWait(stream, TIMEOUT))
++	{
++		OMCloseContext(ctx);
++		return 0;
++	}
++	state = 1;
++	return 1;
++}
++
++int offload_p256_keygen(unsigned char *share, unsigned long *key)
++{
++	OMKexP256KeygenArgs a;
++
++	if (!ready()) return -1;
++	a.share = buffer;
++	a.offset = SHARE;
++	OMLaunch(stream, keygen, &a, sizeof a, key);
++	OMCopyFromDevice(stream, share, buffer, SHARE, 65);
++	return OMStreamWait(stream, TIMEOUT);
++}
++
++int offload_p256_finish(unsigned long key, const unsigned char *peer, unsigned char *secret)
++{
++	OMKexP256FinishArgs a;
++
++	if (!ready()) return -1;
++	a.state = key;
++	a.share = buffer;
++	a.offset = PEER;
++	a.out = buffer;
++	a.outOffset = SECRET;
++	OMCopyToDevice(stream, buffer, PEER, peer, 65);
++	OMLaunch(stream, finish, &a, sizeof a, NULL);
++	OMCopyFromDevice(stream, secret, buffer, SECRET, 32);
++	return OMStreamWait(stream, TIMEOUT);
++}
++
++/* Writes a 32-byte number as a DER integer and returns its length */
++static short der_integer(unsigned char *out, const unsigned char *n)
++{
++	short skip = 0, pad;
++
++	while (skip < 31 && n[skip] == 0) skip++;
++	pad = n[skip] >> 7;
++	out[0] = 2;
++	out[1] = 32 - skip + pad;
++	out[2] = 0;
++	memcpy(out + 2 + pad, n + skip, 32 - skip);
++	return 2 + out[1];
++}
++
++int offload_p256_verify(const unsigned char *point, const unsigned char *r,
++                        const unsigned char *s, const unsigned char *hash, int *valid)
++{
++	OMSigEcdsaP256VerifyArgs a;
++	unsigned char der[80];
++	short length;
++	OSErr e;
++
++	if (!ready()) return -1;
++	length = der_integer(der + 2, r);
++	length += der_integer(der + 2 + length, s);
++	der[0] = 0x30;
++	der[1] = length;
++	OMCopyToDevice(stream, buffer, SHARE, point, 65);
++	OMCopyToDevice(stream, buffer, HASH, hash, 32);
++	OMCopyToDevice(stream, buffer, SIG, der, length + 2);
++	a.key = buffer;
++	a.keyOffset = SHARE;
++	a.keyLength = 65;
++	a.sig = buffer;
++	a.sigOffset = SIG;
++	a.sigLength = length + 2;
++	a.hash = buffer;
++	a.hashOffset = HASH;
++	OMLaunch(stream, verify, &a, sizeof a, NULL);
++	e = OMStreamWait(stream, TIMEOUT);
++	*valid = e == noErr;
++	return e == BAD_SIGNATURE ? 0 : e;
++}
+diff --git a/offload.h b/offload.h
+new file mode 100644
+index 0000000..12ff42f
+--- /dev/null
++++ b/offload.h
+@@ -0,0 +1,21 @@
++/*
++ * offload.h: the P-256 work of an SSH key exchange, done by an Offload device.
++ *
++ * Each function returns 0 when the device did the work. Any other result means the caller
++ * must do the work itself, for example because the Mac has no Offload Manager.
++ */
++#ifndef MACSHELL_OFFLOAD_H
++#define MACSHELL_OFFLOAD_H
++
++/* Makes a key pair. share gets the public point, 65 bytes. key gets the private key's handle. */
++int offload_p256_keygen(unsigned char *share, unsigned long *key);
++
++/* Computes the shared secret, 32 bytes, from the server's 65-byte point, and frees the key. */
++int offload_p256_finish(unsigned long key, const unsigned char *peer, unsigned char *secret);
++
++/* Checks a signature of a SHA-256 hash. *valid gets 1 when it's good and 0 when it isn't.
++ * r and s are 32 bytes each, with the most significant byte first. */
++int offload_p256_verify(const unsigned char *point, const unsigned char *r,
++                        const unsigned char *s, const unsigned char *hash, int *valid);
++
++#endif
+diff --git a/opentransport-libssh2/src/mbedtls.c b/opentransport-libssh2/src/mbedtls.c
+index 59462cc4..17095b2b 100644
+--- a/opentransport-libssh2/src/mbedtls.c
++++ b/opentransport-libssh2/src/mbedtls.c
+@@ -911,6 +911,16 @@ void ssh2_dh_dtor(ssh2_dh_ctx *dhctx)
+  * mbedTLS backend: ECDSA functions
+  */
+ 
++#ifdef MACSHELL_OFFLOAD
++#include "offload.h"
++
++/*
++ * A key that the Offload device made has no curve loaded, and its private
++ * value d is the handle of the key on the device.
++ */
++#define KEY_ON_DEVICE(key) ((key)->MBEDTLS_PRIVATE(grp).pbits == 0)
++#endif
++
+ /*
+  * Creates a local private key based on input curve
+  * and returns octal value and octal length
+@@ -928,6 +938,27 @@ int ssh2_ecdsa_create_key(ssh2_ec_key **ec_ctx, LIBSSH2_SESSION *session,
+ 
+     mbedtls_ecdsa_init(*ec_ctx);
+ 
++#ifdef MACSHELL_OFFLOAD
++    if(curve == SSH2_EC_CURVE_NISTP256) {
++        unsigned long handle;
++
++        plen = 65;
++        *out_public_key_octal = SSH2_ALLOC(session, plen);
++        if(!*out_public_key_octal)
++            goto failed;
++        if(offload_p256_keygen(*out_public_key_octal, &handle) == 0) {
++            if(mbedtls_mpi_lset(&(*ec_ctx)->MBEDTLS_PRIVATE(d),
++                                (mbedtls_mpi_sint)handle))
++                goto failed;
++            (*ec_ctx)->MBEDTLS_PRIVATE(grp).id = MBEDTLS_ECP_DP_SECP256R1;
++            *out_public_key_octal_len = plen;
++            return 0;
++        }
++        SSH2_FREE(session, *out_public_key_octal);
++        *out_public_key_octal = NULL;
++    }
++#endif
++
+     if(mbedtls_ecdsa_genkey(*ec_ctx, (mbedtls_ecp_group_id)curve,
+                             mbedtls_ctr_drbg_random, &mbed_ctr_drbg))
+         goto failed;
+@@ -1011,6 +1042,24 @@ int ssh2_ecdh_gen_k(ssh2_bn **k, LIBSSH2_SESSION *session,
+     if(!*k)
+         return -1;
+ 
++#ifdef MACSHELL_OFFLOAD
++    if(KEY_ON_DEVICE(private_key)) {
++        unsigned char secret[32];
++        unsigned char handle[4];
++
++        rc = -1;
++        if(server_public_key_len == 65 &&
++           mbedtls_mpi_write_binary(&private_key->MBEDTLS_PRIVATE(d),
++                                    handle, sizeof(handle)) == 0 &&
++           offload_p256_finish(ssh2_ntohu32(handle), server_public_key,
++                               secret) == 0 &&
++           mbedtls_mpi_read_binary(*k, secret, sizeof(secret)) == 0)
++            rc = 0;
++        ssh2_explicit_zero(secret, sizeof(secret));
++        return rc;
++    }
++#endif
++
+     mbedtls_ecp_point_init(&pubkey);
+ 
+     if(mbedtls_ecp_point_read_binary(&private_key->MBEDTLS_PRIVATE(grp),
+@@ -1066,10 +1115,29 @@ int ssh2_ecdsa_verify(ssh2_ecdsa_ctx *ec_ctx, LIBSSH2_SESSION *session,
+     case SSH2_EC_CURVE_NISTP256: {
+         unsigned char hsh[SSH2_SHA256_DIG_LEN];
+         if(psa_hash_compute(PSA_ALG_SHA_256, m, m_len, hsh, sizeof(hsh),
+-                            &actual_len) == PSA_SUCCESS)
+-            rc = mbedtls_ecdsa_verify(&ec_ctx->MBEDTLS_PRIVATE(grp),
+-                                      hsh, sizeof(hsh),
+-                                      &ec_ctx->MBEDTLS_PRIVATE(Q), &pr, &ps);
++                            &actual_len) != PSA_SUCCESS)
++            break;
++#ifdef MACSHELL_OFFLOAD
++        {
++            unsigned char point[65], rb[32], sb[32];
++            size_t n;
++            int valid;
++
++            if(mbedtls_ecp_point_write_binary(
++                   &ec_ctx->MBEDTLS_PRIVATE(grp),
++                   &ec_ctx->MBEDTLS_PRIVATE(Q), MBEDTLS_ECP_PF_UNCOMPRESSED,
++                   &n, point, sizeof(point)) == 0 &&
++               mbedtls_mpi_write_binary(&pr, rb, sizeof(rb)) == 0 &&
++               mbedtls_mpi_write_binary(&ps, sb, sizeof(sb)) == 0 &&
++               offload_p256_verify(point, rb, sb, hsh, &valid) == 0) {
++                rc = valid ? 0 : -1;
++                break;
++            }
++        }
++#endif
++        rc = mbedtls_ecdsa_verify(&ec_ctx->MBEDTLS_PRIVATE(grp),
++                                  hsh, sizeof(hsh),
++                                  &ec_ctx->MBEDTLS_PRIVATE(Q), &pr, &ps);
+         break;
+     }
+     case SSH2_EC_CURVE_NISTP384: {
