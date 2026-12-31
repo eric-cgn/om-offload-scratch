@@ -2,19 +2,19 @@
 
 The interface and [the device protocol](protocol.md) are the same over every transport. Each transport needs a binding, and only SCSI has one in this repository. None of this hardware is built. [The hardware matrix](hardware-matrix.md) compares existing products and programs. SCSI is the first target, because every Mac from the Plus to the end of the 68000 line has it.
 
-| Target | Transport | Approximate speed | Macs |
+| Target | Transport | Approximate speed (KB/s) | Macs |
 |--------|-----------|-------------------|------|
-| SCSI device | SCSI commands | 150 to 270K a second on an emulated Plus | Plus and later |
-| LC PDS card | Registers on the processor bus | 2 to 4 MB a second, estimated | LC, LC II |
+| SCSI device | SCSI commands | 150 to 270 on an emulated Plus | Plus and later |
+| LC PDS card | Registers on the processor bus | 2,000 to 4,000, estimated | LC, LC II |
 | FPU socket | Coprocessor instructions | Slower than the PDS card | 68020 and 68030 Macs with a 68882 socket |
 | NuBus or 68040 slot card | Shared memory | Not estimated | Macs with those slots |
-| LocalTalk device | ATP | 20 to 28K a second | All |
+| LocalTalk device | ATP | 20 to 28 | All |
 
 ## SCSI
 
 A device is a SCSI processor device that follows [the SCSI binding](scsi-binding.md). It can be a device of its own, or a function of a disk emulator such as a BlueSCSI, a ZuluSCSI or a PiSCSI. The protocol uses only standard SCSI commands, so it doesn't conflict with the vendor-specific commands those products define.
 
-Of the BlueSCSI boards, those with an RP2350 have enough memory. How much SRAM their firmware leaves free is not measured. [A memory report for the project](https://github.com/BlueSCSI/BlueSCSI-v2/pull/451) suggests that an RP2040 has about 25 to 30K free, which is too little for most of the [use cases](use-cases.md#device-memory).
+On an RP2350, the free memory depends on the features in the disk emulator's firmware. Builds from December 2026 leave between 22K and 253K, and [the hardware matrix](hardware-matrix.md#devices) lists each one. [A memory report for the project](https://github.com/BlueSCSI/BlueSCSI-v2/pull/451) suggests that an RP2040 has about 25 to 30K free, which is too little for most of the [use cases](use-cases.md#device-memory).
 
 Adding this to an existing disk emulator raises questions that its maintainers would have to answer, such as the effect on disk timing and the maintenance cost. A separate device avoids them.
 

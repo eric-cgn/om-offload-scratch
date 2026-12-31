@@ -39,12 +39,12 @@ With the device modeled at 33 MHz and blind transfers, 16K takes 73.3 ms and 64K
 
 ## Copies
 
-| 64K copy | Polled | Blind |
+| 64K copy | Polled (KB/s) | Blind (KB/s) |
 |---|---|---|
-| Mac to device | 161K a second | 269K a second |
-| Device to Mac | 151K a second | 269K a second |
+| Mac to device | 161 | 269 |
+| Device to Mac | 151 | 269 |
 
-On an emulated LC II with blind transfers, a 64K copy ran at 1,501K a second to the device and 1,356K a second from it.
+On an emulated LC II with blind transfers, a 64K copy ran at 1,501 KB/s to the device and 1,356 KB/s from it.
 
 ## Video
 

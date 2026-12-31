@@ -14,7 +14,7 @@
 
 - Blind SCSI transfers have not been tried on a real Plus. The emulator can't show whether they lose data.
 - The simulated device's speed has not been compared with a real RP2350.
-- The SRAM that an existing RP2350 SCSI product has free is not measured.
+- The SRAM that an existing RP2350 SCSI product has free is known only from [builds of its firmware](hardware-matrix.md#devices), not from a running board.
 - The effect of kernels on disk timing, when one microcontroller does both, is unknown.
 - Nobody has tried PSRAM for device memory or kernels.
 - The Offload Manager uses about 48K of the system heap. Whether that is acceptable on a 1 MB Mac depends on the programs beside it.

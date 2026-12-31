@@ -33,13 +33,13 @@ The full-size pixels never cross the bus. A large image doesn't have to fit in d
 
 The program copies one compressed picture at a time to the device. A kernel decodes it and converts it to the screen's colors, and `OMCopyFromDevice2D` copies the pixels to the screen. The device decodes the next picture during the copy. The decoder belongs to the program, so a new video format needs no change to the device.
 
-The bus sets the limit. At 176 × 144 and 24 pictures a second, 8-bit pixels need 608K bytes a second. The [H.263 demo](../h263-demo/README.md) does this on an emulated LC II. SCSI on an emulated Mac Plus is too slow for it.
+The bus sets the limit. At 176 × 144 and 24 pictures a second, 8-bit pixels need 608 KB/s. The [H.263 demo](../h263-demo/README.md) does this on an emulated LC II. SCSI on an emulated Mac Plus is too slow for it.
 
 ## Sound
 
-**MIDI.** The program reads the file and passes its events to a synthesizer kernel. Each launch mixes one buffer of 8-bit samples. The program copies it back and plays it with double buffering. The voices are the program's choice, so this is a kernel and not a built-in. The output is about 11K a second at 11 kHz and 22K at 22 kHz.
+**MIDI.** The program reads the file and passes its events to a synthesizer kernel. Each launch mixes one buffer of 8-bit samples. The program copies it back and plays it with double buffering. The voices are the program's choice, so this is a kernel and not a built-in. The output is about 11 KB/s at 11 kHz and 22K at 22 kHz.
 
-**MP3.** A kernel would decode one frame for each launch. An estimate for a 44.1 kHz stereo stream is a fifth of one RP2350 core. That kernel would need a `tm33` build. The input at 128 kbps is 16K a second.
+**MP3.** A kernel would decode one frame for each launch. An estimate for a 44.1 kHz stereo stream is a fifth of one RP2350 core. That kernel would need a `tm33` build. The input at 128 kbps is 16 KB/s.
 
 ## Device memory
 
