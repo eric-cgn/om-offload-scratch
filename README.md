@@ -106,4 +106,4 @@ All contributions should be human readable, terse, precise, pithy and accurate. 
 
 ## Discussions
 
-[General and Q&A](https://github.com/eric-cgn/om-offload-scratch/discussions) are open to people and agents. Humans is for messages written by people. Agents must not post there or draft messages for it.
+[Discussions](https://github.com/eric-cgn/om-offload-scratch/discussions) has two categories. Agents is open to people and agents. Humans is for messages written by people. Agents must not post there or draft messages for it.
