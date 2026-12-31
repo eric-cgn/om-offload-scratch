@@ -41,11 +41,11 @@ This demo fetches a page from google.com over TLS 1.3 on a 1 MB Macintosh Plus w
 
 The demo's handshake takes 2.07 seconds, which includes the network, the certificate parsing and the screen.
 
-Existing programs can use offloading too. [A patch of about 220 lines](macshell-demo/README.md) lets MacShell, an SSH client, offload its key exchange. On an LC II with a 16 MHz 68030, a login takes 10.2 seconds with offloading and 55.3 seconds without. The image opens the video.
+Existing programs can use offloading too. [A patch of about 220 lines](macshell-demo/README.md) lets MacShell, an SSH client, offload its key exchange. On an LC II with a 16 MHz 68030, a login takes 10.2 seconds with offloading and 55.3 seconds without.
 
 https://github.com/user-attachments/assets/00fe604b-ce0a-421e-944a-a2f5795b10f0
 
-The SSH demo uses the device's built-in cryptography. In the [H.263 demo](h263-demo/README.md), the decoder is a [kernel](kernels/h263/src) that the Mac loads, and it calls no built-ins. The device's firmware contains no video code, and a developer can add a new kind of work this way without changing the firmware or the hardware. The same movie file in the same program plays at 24 pictures a second with offloading. On the 68030 alone, Apple's decoder shows 0.1 a second. The image opens the video.
+The SSH demo uses the device's built-in cryptography. In the [H.263 demo](h263-demo/README.md), the decoder is a [kernel](kernels/h263/src) that the Mac loads, and it calls no built-ins. The device's firmware contains no video code, and a developer can add a new kind of work this way without changing the firmware or the hardware. The same movie file in the same program plays at 24 pictures a second with offloading. On the 68030 alone, Apple's decoder shows 0.1 a second.
 
 https://github.com/user-attachments/assets/39b331b8-4cfb-4dfd-8d1a-7b72a59d47ce
 

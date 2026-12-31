@@ -6,7 +6,7 @@ An emulated LC II plays H.263 video at 24 pictures a second when a simulated RP2
 
 A developer can add a new kind of work this way without changing the firmware, the Offload Manager or the hardware. The device only has to run the kernel's architecture and have enough memory for it.
 
-[![The same H.263 movie on an emulated LC II after 30 seconds. With RP2350 offload it plays at 24 pictures a second. The 68030 alone shows 0.1 a second.](h263-comparison.png)](h263-comparison.mp4)
+https://github.com/user-attachments/assets/39b331b8-4cfb-4dfd-8d1a-7b72a59d47ce
 
 The [video](h263-comparison.mp4) shows 30 seconds of *Big Buck Bunny* in real time. Both sides play the same file in the same program, at 176 × 144 in 256 colors.
 

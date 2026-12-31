@@ -2,7 +2,7 @@
 
 [MacShell](https://github.com/jrobertfisher/MacShell) is an SSH client for classic Macs by Rob Fisher, under a BSD 2-Clause license. This demo sends the P-256 work of its key exchange to an Offload device. It shows what an existing program has to change.
 
-[![Two finished logins side by side. The one with offloading took 10.2 seconds. The 68030 alone took 55.3 seconds.](macshell-login.png)](macshell-login.mp4)
+https://github.com/user-attachments/assets/00fe604b-ce0a-421e-944a-a2f5795b10f0
 
 The [video](macshell-login.mp4) shows both logins in real time. The list under each window was added afterward from times that the Mac recorded.
 
