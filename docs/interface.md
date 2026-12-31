@@ -8,7 +8,7 @@ This is the interface that a Mac program uses. The other documents and the code 
 
 - A program opens a context on a device. The context owns the program's device memory, streams, events, modules and functions. Closing it frees them.
 - A stream is an ordered queue of steps. One step runs at a time, in the order the program queued them. Different streams take turns.
-- A step is a copy or a launch. A copy moves bytes between the Mac and device memory, and the device's firmware does it. A launch runs one kernel once. The kernel takes its arguments, works on device memory and returns a status.
+- A step is a copy or a launch. A copy moves bytes between the Mac and device memory, and the device's firmware does it. A launch runs one kernel once. A built-in is a kernel in the device's firmware. A kernel takes its arguments, works on device memory and returns a status.
 - A kernel never talks to the Mac while it runs. Work that continues over many launches keeps its state in device memory.
 - A launch carries only its arguments across the bus. Allocating, freeing and copying within device memory are launches of [built-ins](built-ins.md).
 
@@ -53,7 +53,7 @@ Timeouts are in ticks.
 ## The rules
 
 1. A launch carries at most 4096 bytes of arguments. The limit is the same on every device. A larger launch fails with `omErrTooBig`, and nothing splits it.
-2. Every number on the wire is big-endian, so a Mac program passes its arguments as a plain struct. The device hands them to the kernel unchanged, and the kernel swaps the numbers it reads. The same goes for copied data.
+2. Every number on the wire is big-endian, so a Mac program passes its arguments as a plain struct. The device hands them to a loaded kernel unchanged, and the kernel swaps the numbers it reads. The same goes for copied data. The device swaps a built-in's arguments itself.
 3. A copy takes any length. The driver divides it to fit the bus, and the program doesn't see that.
 4. Each function takes its arguments in one form. A function that works on bulk data takes a memory handle, an offset and a length.
 5. Handles come back at once, before the device has done the work. A program can use a new handle in the next step it queues.
@@ -64,7 +64,7 @@ Timeouts are in ticks.
 
 A kernel can allocate device memory whenever it needs some. The memory belongs to the program's context, not to the launch or the stream. It lasts until a kernel or the program frees it, or the context closes. A kernel can store a handle in device memory for a later kernel, or for the program to copy back. A pointer from `env->mem` is good only until the kernel returns, so it stores handles and never pointers.
 
-A kernel calls a built-in with ordinary values in the processor's own byte order. [The kernel ABI](kernel-abi-tv6m.md) defines that call. When a program launches a built-in directly, [the call kernel](module-image.md#the-call-kernel) swaps the arguments.
+A kernel calls a built-in with ordinary values in the processor's own byte order. [The kernel ABI](kernel-abi-tv6m.md) defines that call. A program launches a built-in like any other kernel, and nothing has to be loaded first. A program that uses only built-ins therefore runs on any device that has them, whatever its processor.
 
 ## Hashing a file
 

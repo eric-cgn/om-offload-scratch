@@ -2,7 +2,7 @@
 
 **Status:** Draft for discussion. The functions are implemented. The profiles are a proposal, and no code uses them yet.
 
-A built-in is an optional function in the device's firmware. Kernels call built-ins, and a program can launch one directly.
+A built-in is an optional kernel in the device's firmware. A program can launch one directly, and other kernels can call it as a function.
 
 [The device protocol](protocol.md) and this registry are separate specifications that change independently. The protocol defines how a host discovers built-ins and requires none. This registry defines what each one does, so that different devices are compatible.
 

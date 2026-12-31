@@ -1,6 +1,6 @@
 # Om, Offload Manager
 
-Om lets a program on a 68000 Mac run work on a faster processor over SCSI. The programming model follows NVIDIA's CUDA driver API: contexts, streams, device memory and kernels.
+Om, the Offload Manager, is a coprocessor interface for classic 68k Macs. A program can hand off the work its own processor is too slow for, such as cryptography or video decoding, to a modern microcontroller like the RP2350 in newer SCSI disk emulators. The programming model follows NVIDIA's CUDA driver API, with contexts, streams, device memory and kernels.
 
 The Offload Manager control panel supports default device selection, and the Offload Monitor desk accessory works like `nvidia-smi` for monitoring.
 
@@ -90,6 +90,8 @@ The content is a mix of human and agent work. Interrogating the repository with 
 `musings/` holds asides that don't inform the design, such as [whether 1990s parts could have done this](musings/period-feasibility.md). (Spoiler: Totally possible by '98 for a reasonable price.)
 
 ## Code
+
+The code is an earlier version than the documents. It implements runtime version 0.5, in which the Mac loads a small call kernel to launch built-ins. In the documented design, version 0.6, a built-in is a kernel in the firmware and is launched directly.
 
 | Folder | Contents |
 |--------|----------|

@@ -87,7 +87,7 @@ The processor is little-endian, and the Mac is big-endian. The two byte orders m
 - Device memory holds the bytes that the Mac copied in. The kernel swaps any number it reads from memory that the Mac fills, and any number it writes for the Mac to read.
 - A built-in's arguments are in the processor's byte order. A kernel passes `call_builtin` ordinary values.
 
-`om_be32` and `om_be16` in `OffloadKernel.h` swap between big-endian and the processor's order. When a program launches a built-in directly, [the call kernel](module-image.md#the-call-kernel) does the swapping.
+`om_be32` and `om_be16` in `OffloadKernel.h` swap between big-endian and the processor's order. When a program launches a built-in directly, the device does the swapping.
 
 ## The ARM image
 

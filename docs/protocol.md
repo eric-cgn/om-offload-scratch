@@ -1,6 +1,6 @@
 # Offload Device Protocol
 
-**Status:** Draft for discussion. Runtime version 0.5. Implemented by `runtime/`, `mac/` and the emulated device. It has not run on hardware.
+**Status:** Draft for discussion. Runtime version 0.6. The code in this repository implements version 0.5, which launches built-ins through a call kernel that the Mac loads. Neither version has run on hardware.
 
 ## Abstract
 
@@ -53,7 +53,7 @@ A batch is one or more requests, one after another. Each has this layout:
 
 The next request starts at the byte after the payload. The host chooses the request number, and the device returns it in every message that concerns the request. The host SHOULD set Flags and any field that a call does not use to 0. The device MUST ignore them.
 
-The device MUST accept a batch of 4128 bytes. That is the largest single launch: a 20-byte header, an 8-byte launch prefix and 4100 bytes of parameters. It MAY accept more, and it reports its limit as `maxSend` (Section 5.1). The host divides a longer copy into several requests.
+The device MUST accept a batch of 4124 bytes. That is the largest single launch: a 20-byte header, an 8-byte launch prefix and 4096 bytes of arguments. It MAY accept more, and it reports its limit as `maxSend` (Section 5.1). The host divides a longer copy into several requests.
 
 The device MUST refuse an entire batch, and MUST NOT execute any part of it, if the batch is shorter than one header, is longer than `maxSend`, or has headers that do not account for exactly the bytes delivered.
 
@@ -132,10 +132,7 @@ A step fails with `omErrBadMem` if it uses a handle that is unbound, freed, alre
 | Contexts for each device | 8 |
 | Streams for each context | 8 |
 | Modules for each context | 8 |
-| Launch arguments from a program | 4096 bytes |
-| Launch parameters on the wire | 4100 bytes |
-
-The extra 4 bytes are available to the host's driver.
+| Launch arguments | 4096 bytes |
 
 ## 4. Calls
 
@@ -169,7 +166,7 @@ Call 10 is unassigned.
 
 ## 5. Management calls
 
-Context numbers, stream numbers, module handles, function handles and built-in ids are 4 bytes and never 0. Function handles and built-in ids are valid only in the context that obtained them.
+Context numbers, stream numbers, module handles and function handles are 4 bytes and never 0. A function handle is valid only in the context that obtained it. The device chooses its value, and the host MUST NOT interpret it.
 
 ### 5.1. Device info
 
@@ -177,8 +174,8 @@ There is no payload. The reply holds:
 
 | Size | Field |
 |------|-------|
-| 4 | Runtime version, 0005h |
-| 2 | Number of architectures |
+| 4 | Runtime version, 0006h |
+| 2 | Number of architectures, or 0 for a device that loads no modules |
 | 4 each | Architecture codes, in order of preference |
 | 4 | Total memory |
 | 4 | Free memory |
@@ -215,7 +212,7 @@ If the module imports a built-in that the device lacks, the status is `omErrMiss
 
 The payload of Find function is a module handle and a name as a Pascal string. The reply holds the function handle.
 
-The payload of Find built-in is a 4-byte version and a name. The reply holds the id, a 2-byte schema length and the schema.
+The payload of Find built-in is a 4-byte version and a name. The reply holds a function handle, a 2-byte schema length and the schema. The handle is of the same kind that Find function returns, and Launch accepts either.
 
 ### 5.7. Read event and Free event
 
@@ -281,7 +278,13 @@ The reply to Read trace holds the number of records discarded and the number ret
 
 ### 6.1. Launch
 
-The payload is a 4-byte function handle, a 4-byte handle for the memory the launch creates, or 0, and the parameters. The device MUST pass the parameters to the kernel unchanged. The low 16 bits of the kernel's return value are the step's status.
+The payload is a 4-byte function handle, a 4-byte handle for the memory the launch creates, or 0, and the arguments. The function is a kernel from a loaded module or a built-in. A built-in is a kernel that is part of the device's firmware.
+
+For a kernel from a module, the device MUST pass the arguments unchanged. The low 16 bits of the kernel's return value are the step's status.
+
+For a built-in, each argument is a 4-byte big-endian number, in the order that the built-in's schema gives. The device converts the arguments to its own byte order. The step fails with `omErrBadParam` if the arguments are not a whole number of 4-byte values or do not match the schema. The built-in's result is the step's status.
+
+The device MUST support a launch of every built-in it lists, including on a device that loads no modules.
 
 ### 6.2. Copy in
 
@@ -313,7 +316,7 @@ The values are provisional.
 | -3 | `omErrBadStream` | The context has no such stream |
 | -4 | `omErrBadFunction` | The context has no such function |
 | -5 | `omErrNotFound` | No match for the name, version or id |
-| -6 | `omErrParamTooLarge` | Parameters over 4100 bytes |
+| -6 | `omErrParamTooLarge` | Arguments over 4096 bytes |
 | -7 | `omErrBadParam` | A payload or parameter block is malformed |
 | -8 | `omErrNoMemory` | Insufficient device memory, or a limit in Section 3.4 |
 | -9 | `omErrResultTooLarge` | A result did not fit in the space for it |

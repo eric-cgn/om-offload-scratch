@@ -6,9 +6,8 @@ Nothing here has run on real hardware. Entries come from published specification
 
 ## Terms
 
-- **Built-ins** are functions in the device's firmware. They can run on any processor.
-- **Kernels** are programs that the Mac loads into the device. The baseline architecture is `tv6m`, which is ARMv6-M Thumb code. "Native" means the processor can run it directly. "Interpreted" means an interpreter on the device would run it.
-- A built-in is launched like any other kernel, but it is already in the firmware. The matrix assumes that a device can launch its built-ins without loading a kernel, so a program that uses only built-ins runs on any processor. The code in this repository is an earlier version that loads [a small kernel](module-image.md#the-call-kernel) to do this.
+- **Kernels** in the tables are ones that the Mac loads into the device. The baseline architecture is `tv6m`, which is ARMv6-M Thumb code. "Native" means the processor can run it directly. "Interpreted" means an interpreter on the device would run it.
+- **Built-ins** are kernels in the device's firmware. A program launches one without loading anything, so a program that uses only built-ins runs on any processor.
 - **K** is 1,024 bytes.
 
 ## Devices

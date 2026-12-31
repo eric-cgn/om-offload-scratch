@@ -40,7 +40,7 @@ The host sends INQUIRY to each SCSI ID. The device returns up to 44 bytes, limit
 | 16-31 | Product identification |
 | 32-35 | Product revision |
 | 36-39 | Signature, ASCII `OFLD` |
-| 40-41 | Runtime version, major and then minor, 0005h |
+| 40-41 | Runtime version, major and then minor, 0006h |
 | 42-43 | Blind size |
 
 The host MUST identify an Offload device by its type and signature, and MUST NOT rely on the vendor or product fields.

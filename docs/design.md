@@ -9,7 +9,7 @@ Om proposes one interface through which programs can use such a processor.
 ## Goals
 
 - One host interface for every program and every device, on System 6 and System 7.
-- A small device runtime that rarely changes. Functions are added as optional built-ins or as kernels.
+- A small device runtime that rarely changes. Functions are added as optional built-ins or as kernels that a program loads.
 - Protocols and trust decisions stay in the Mac program. The device computes.
 - Work from one program can't read or damage another's work on the device.
 - The interface doesn't depend on the bus.
@@ -30,9 +30,9 @@ Om proposes one interface through which programs can use such a processor.
 | Stream | An ordered queue of steps | Stream |
 | Copy | A step that moves bytes between the Mac and device memory | Memory copy |
 | Launch | A step that runs one kernel once | Kernel launch, without the grid |
-| Kernel | A compiled function in a module | Kernel |
+| Kernel | A compiled function, from a module or in the firmware | Kernel |
 | Module | A file of kernels | Module |
-| Built-in | An optional, versioned function in the firmware | A library function |
+| Built-in | An optional, versioned kernel in the firmware | None. OpenCL has built-in kernels. |
 | Event | A marked point in a stream | Event |
 
 ## Trade-offs
@@ -43,11 +43,13 @@ Om proposes one interface through which programs can use such a processor.
 
 **Everything queues.** The Mac waits only when it asks to, so a sequence of dependent steps needs one round trip. The cost is that an error is reported at the next wait and not at the call that caused it.
 
-**Kernels are native code.** An interpreter or a portable bytecode would run on any device, at a cost in speed and firmware size. Native kernels need a build for each architecture. ARMv6-M Thumb covers every Cortex-M, which reduces that cost for the devices considered here.
+**Loaded kernels are native code.** An interpreter or a portable bytecode would run on any device, at a cost in speed and firmware size. Native kernels need a build for each architecture. ARMv6-M Thumb covers every Cortex-M, which reduces that cost for the devices considered here.
+
+**A built-in is a kernel in the firmware.** A program finds it by name and launches it like any other kernel, with nothing to load first. A program that uses only built-ins therefore runs on any device that has them, whatever its processor. The device has to convert a built-in's arguments to its own byte order.
 
 **Built-ins are optional and versioned one by one.** A device offers what its firmware has room for, and a program asks for each function by name. There is no overall feature level. A program has to handle a missing function.
 
-**Numbers cross the bus in the Mac's byte order.** A program passes a plain struct, and the kernel swaps what it reads. The slower processor does no conversion.
+**Numbers cross the bus in the Mac's byte order.** A program passes a plain struct. A loaded kernel swaps what it reads, and the device swaps a built-in's arguments. The slower processor does no conversion.
 
 ## Software on the Mac
 

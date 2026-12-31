@@ -38,7 +38,7 @@ The kernel is about 800 lines of Rust in [`kernels/h263`](../kernels/h263/src). 
 
 ![The movie playing above the Offload Monitor. The monitor lists MoviePlay with 2 modules, 125,968 bytes of device memory and 9 steps queued. The device is 36% busy and handles 158 commands a second.](monitor.png)
 
-The Offload Monitor desk accessory shows the device's work while the movie plays. One module is the decoder, and the memory is what the decoder uses. The other is the Offload Manager's 140-byte call kernel. `OMMemAlloc` uses it to run the memory built-ins, which the Offload Manager needs on every device.
+The Offload Monitor desk accessory shows the device's work while the movie plays. One module is the decoder, and the memory is what the decoder uses. The other is a 140-byte call kernel, which this version of the Offload Manager loads to run the memory built-ins. The [current design](../docs/interface.md) launches built-ins directly and doesn't need it.
 
 The monitor needs time from the Mac, so this picture was taken with MoviePlay sharing time with other programs. Playback then drops to about 12 pictures a second with the monitor open, and about 14 with it closed. The 24 a second above is with MoviePlay keeping all of the Mac's time.
 

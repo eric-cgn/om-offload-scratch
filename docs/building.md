@@ -71,7 +71,7 @@ The Mac programs build with Retro68 in a container that is pinned by digest. The
 mac/build.sh
 ```
 
-This builds the Offload Manager, Offload Monitor, SHA-256 Demo, OmBench and CopyTest into `mac/build/`. It also writes `mac/Offload.dsk`, an 800K floppy with the manager, the monitor and the demo. The call kernel comes from `kernels/build/`. Set `OM_KERNELS` to use another folder.
+This builds the Offload Manager, Offload Monitor, SHA-256 Demo, OmBench and CopyTest into `mac/build/`. It also writes `mac/Offload.dsk`, an 800K floppy with the manager, the monitor and the demo. The call kernel, which this version of the code loads to launch built-ins, comes from `kernels/build/`. Set `OM_KERNELS` to use another folder.
 
 To make a startup disk for the emulator, give a System 6 startup disk image to `make-test-disk.sh`. The script leaves the image alone and writes a new one with the manager in its System Folder.
 
