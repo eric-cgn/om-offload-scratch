@@ -1,4 +1,4 @@
-# Om
+# Om, Offload Manager
 
 Om lets a program on a 68000 Mac run work on a faster processor over SCSI. The programming model follows NVIDIA's CUDA driver API: contexts, streams, device memory and kernels.
 
