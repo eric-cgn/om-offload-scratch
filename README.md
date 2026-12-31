@@ -2,6 +2,13 @@
 
 Om lets a program on a 68000 Mac run work on a faster processor over SCSI. The programming model follows NVIDIA's CUDA driver API: contexts, streams, device memory and kernels.
 
+The Offload Manager control panel supports default device selection, and the Offload Monitor desk accessory works like `nvidia-smi` for monitoring.
+
+<p>
+<img src="docs/images/om-control-panel.png" width="49%" alt="The System 6 Control Panel with the Offload Manager selected. Simulated RP2350 SCSI at SCSI ID 3 is the default device.">
+<img src="docs/images/om-monitor.png" width="49%" alt="The Offload Monitor in front of the SHA-256 demo, showing device time, programs, streams, faults and transfers.">
+</p>
+
 This is the Mac side of hashing a file with SHA-256:
 
 ```c
@@ -54,13 +61,6 @@ The Offload Monitor shows the loaded decoder at work. Playback is slower in this
 <img src="h263-demo/monitor.png" width="60%" alt="The movie playing above the Offload Monitor, which lists MoviePlay with 2 modules, 125,968 bytes of device memory and 9 steps queued.">
 
 **These results are simulated.** The Macs are emulated, and the RP2350 is a timing model. The connection to google.com was real. Nothing has run on hardware. [Measurements](docs/measurements.md) has the method and its limits.
-
-The Offload Manager control panel chooses the default device, and the Offload Monitor desk accessory shows what each device is doing.
-
-<p>
-<img src="docs/images/om-control-panel.png" width="49%" alt="The System 6 Control Panel with the Offload Manager selected. Simulated RP2350 SCSI at SCSI ID 3 is the default device.">
-<img src="docs/images/om-monitor.png" width="49%" alt="The Offload Monitor in front of the SHA-256 demo, showing device time, programs, streams, faults and transfers.">
-</p>
 
 ## This repository
 
